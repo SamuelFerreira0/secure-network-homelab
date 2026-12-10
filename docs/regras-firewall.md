@@ -28,7 +28,7 @@ Todas as regras estão implementadas, exceto onde se indica.
 | Convidados | Internet | HTTP, HTTPS e DNS (53) para o resolvedor público | Acesso de visitantes |
 | Convidados | Zonas internas | Nada | Isolamento total |
 | Gestão, Financeiro, Staff e Servidores | Monitorização | 1514 (TCP) para o `wazuh`. A 1515 abre-se só durante o registo dos agentes | Agentes de monitorização. Convidados e DMZ ficam sem agente |
-| Servidores | Internet | HTTP e HTTPS (atualizações). **Em curso:** restringir aos repositórios (alias FQDN) e NTP para o OPNsense | Sem saída arbitrária |
+| Servidores | Internet | HTTP e HTTPS só para os repositórios (alias `H_REPOS`). DNS e NTP só para o OPNsense | Sem saída arbitrária |
 | Servidores | Outras zonas | Nada (apenas respostas), exceto 1514 (TCP) para a Monitorização | Evitar movimento lateral |
 | Monitorização | Internet | HTTP e HTTPS, sem redes privadas | Atualizações |
 | Monitorização | Outras zonas | Nada (apenas respostas), exceto HTTPS (443) do `wazuh` para o OPNsense | A exceção serve a API da resposta automática |
@@ -66,6 +66,6 @@ A Gestão administra tudo, por isso é a zona mais valiosa: quem a controla cont
 
 São dois departamentos com dados e permissões diferentes, e não têm razão para comunicar entre si. Se um posto do Staff for comprometido, não consegue varrer nem atacar os postos do Financeiro, onde estão os dados mais sensíveis. Cada zona só chega às partilhas e ao GLPI de que precisa. Sem esta regra, um único posto comprometido permitia movimento lateral entre departamentos, que é o passo seguinte típico de ataques como o do Target.
 
-## Em curso
+## Limitações
 
-- Corte da saída dos servidores para a Internet
+- `H_REPOS` resolve nomes para IP de CDN partilhados, por isso permite mais destinos do que os repositórios pretendidos.
