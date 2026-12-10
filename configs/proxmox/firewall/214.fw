@@ -11,3 +11,4 @@ OUT ACCEPT -p udp -dport 53 -dest 9.9.9.9
 OUT ACCEPT -p tcp -dport 53 -dest 9.9.9.9
 OUT ACCEPT -p tcp -dport 80
 OUT ACCEPT -p tcp -dport 443
+GROUP log-smb

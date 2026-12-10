@@ -62,7 +62,7 @@ Notas:
 ## 4. Como se deteta um desvio
 
 - **Hoje:** o tráfego bloqueado fica registado no OPNsense e no Wazuh. A regra 100100 (15 bloqueios da mesma origem interna em 30 s) deteta varrimentos e comunicações proibidas, e a resposta automática bloqueia a origem durante 5 minutos.
-- **Desde A4:** os registos da firewall do Proxmox (aceitações e descartes com registo) e as alterações às regras do Proxmox e ao `sshd_config` do hipervisor chegam ao Wazuh (regras 100200, 100201 e 550). Dá visibilidade ao tráfego entre máquinas da mesma VLAN que a firewall do Proxmox descarta e que o OPNsense nunca vê (ponto cego 3). O SMB (135, 139 e 445) é descartado sem registo até se acrescentar a regra explícita prevista em R1.
+- **Desde A4:** os registos da firewall do Proxmox (aceitações e descartes com registo) e as alterações às regras do Proxmox e ao `sshd_config` do hipervisor chegam ao Wazuh (regras 100200, 100201, 100202 e 550). Dá visibilidade ao tráfego entre máquinas da mesma VLAN que a firewall do Proxmox descarta e que o OPNsense nunca vê (ponto cego 3). Desde A6, o SMB (135, 139 e 445) também fica registado em todas as máquinas (grupo `log-smb`, regra 100202): antes, a cadeia `PVEFW-Drop` descartava-o sem registo sempre que nenhuma regra explícita o apanhava primeiro.
 - **Lacuna (ponto cego 1):** o tráfego permitido, mas fora do padrão normal (por exemplo, uma cópia em massa de uma partilha por uma porta já permitida), não é detetado.
 - **Previsto:** NetFlow no OPNsense (camada 2) e a linha de base de 24 h de tráfego normal (T23) para comparar com o modelo. T18 testa a exfiltração por volume.
 
@@ -73,7 +73,7 @@ O modelo revê-se com as regras (documento 4): no fim de cada semana de projeto 
 | Versão | Data | Alteração |
 |---|---|---|
 | 1 | 2026-11-24 | Formalização da matriz de fluxos do projeto, com as alterações do portal da semana 8 |
-| 2 | 2026-12-10 | Fluxo F27 (`pve` para o Wazuh) e atualização da nota de F25, registo A4 |
+| 2 | 2026-12-10 | Fluxo F27 (`pve` para o Wazuh) e atualização da nota de F25, registo A4; nota sobre o registo do SMB, A6 |
 
 ## 6. Limitações
 

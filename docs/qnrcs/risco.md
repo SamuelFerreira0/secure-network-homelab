@@ -45,8 +45,8 @@ As pontuações são estimativas nossas, feitas para uma pequena organização d
 | R1 | Segmentação por zonas (Financeiro e Staff não se veem), integridade de ficheiros (regra 100110), bloqueio automático de varrimentos (100100) | Ninguém olha para o conteúdo do tráfego permitido nem para o seu volume |
 | R2 | Um perfil por departamento com âmbito mínimo, bloqueio automático que inclui a VPN, offboarding testado (T15) | Sem segundo fator, sem eventos de sessão, uma chave copiada serve noutro sítio sem alerta |
 | R3 | DMZ isolada, portal só com o fluxo Self-Service, acessos por perfil | O acesso de um terceiro não fica ligado a uma pessoa nos registos |
-| R4 | Firewall do Proxmox por VM e contentor, com entrada e saída bloqueadas | O SMB descarta-se sem registar (os registos desta firewall chegam ao Wazuh desde A4) |
-| R5 | Wazuh central, NTP no OPNsense, fuso horário uniforme | Sem integridade dos registos; os eventos de passagem da firewall chegam ao Wazuh mas não ficam guardados depois da análise; no Proxmox a retenção depende do número de rotações (7) e não do tempo |
+| R4 | Firewall do Proxmox por VM e contentor, com entrada e saída bloqueadas | O SMB descartava-se sem registar onde não havia regra explícita (resolvido em A6 com o grupo `log-smb`; os registos desta firewall chegam ao Wazuh desde A4) |
+| R5 | Wazuh central, NTP no OPNsense, fuso horário uniforme | Integridade dos registos só na própria máquina (somas encadeadas do Wazuh); os eventos de passagem da firewall ficam guardados desde A5 e a retenção do Proxmox passou a ser por tempo (90 dias, A6) |
 | R6 | Privilégios da conta documentados, Gestão e Monitorização excluídas do bloqueio | A conta pode editar qualquer alias |
 | R7 | Lista de caminhos permitidos no portal, sem saída para a Internet na VM | Versão do GLPI com correções por aplicar |
 | R8 | Firewall do Proxmox só deixa 22 e 8006 a partir da rede de casa e da Tailscale, SSH só por chave, 2FA no painel | Esse caminho não é monitorizado |
@@ -54,7 +54,7 @@ As pontuações são estimativas nossas, feitas para uma pequena organização d
 ## 5. Prioridades
 
 1. **R1 e R2** (risco alto) são o centro do projeto, e correspondem aos pontos cegos 1 e 2. Tratam-se com o Suricata (camada 3), a identidade da VPN (camada 4) e a correlação (camada 5).
-2. **R4 e R5** têm tratamento barato e rápido: guardar no Wazuh os eventos de passagem da firewall e agente Wazuh no `pve` (camada 1, o agente já feito em A4), política de registos já escrita, integridade por SHA-256.
+2. **R4 e R5** tiveram tratamento barato e rápido, já feito na camada 1 (A4 a A6): eventos de passagem da firewall guardados no Wazuh, agente Wazuh no `pve`, registo do SMB em todas as máquinas, retenção de 90 dias e integridade pelas somas SHA-256 encadeadas do próprio Wazuh.
 3. **R3 e R7** tratam-se em parte com o que existe e com a atualização do GLPI (alteração A3).
 4. **R6 e R8** têm risco baixo e ficam com a redução de privilégios e a limitação declarada.
 

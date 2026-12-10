@@ -1,0 +1,17 @@
+# T22 antes: tráfego na mesma VLAN (glpi para ficheiros), sem regra explicita de SMB no Proxmox (2026-12-10 15:33:54)
+linhas no log antes: 445=0 8080=0
+linhas no log depois: 445=5 8080=5
+# T22 isolado: glpi para 10.10.20.1, destino sem regra explicita (2026-12-10 15:39:20)
+log antes: 445=0 8080=0 | contador PVEFW-Drop tcp 445 antes: 0
+log depois: 445=0 8080=5 | contador PVEFW-Drop tcp 445 depois: 5
+# T22 isolado: glpi para 10.10.20.1, destino sem regra explicita (2026-12-10 15:41:23)
+log antes: 445=0 8080=5 | contador PVEFW-Drop tcp 445 antes: 5
+# T22 depois: glpi para 10.10.20.1 com grupo log-smb na 222 (2026-12-10 15:43:31)
+log antes: 445=0 8080=10 | contador PVEFW-Drop tcp 445 antes: 10
+log depois: 445=5 8080=15 | contador PVEFW-Drop tcp 445 depois: 10
+# T22 no Wazuh: alertas das regras 100201/100202 (portos 445 e 8080) (2026-12-10 15:58:34)
+15 x agente=pve regra=100201 10.10.20.30 -> 10.10.20.1:8080
+5 x agente=pve regra=100201 10.10.20.30 -> 10.10.20.20:445
+5 x agente=pve regra=100201 10.10.20.30 -> 10.10.20.20:8080
+5 x agente=pve regra=100202 10.10.20.30 -> 10.10.20.1:445
+

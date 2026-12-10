@@ -7,3 +7,11 @@
   <regex type="pcre2">^(\d+) \d+ (\S+) \d+/\w+/\d+:\d+:\d+:\d+ [+-]\d+ (?:policy )?(\w+): IN=\S* OUT=\S* .*?SRC=(\S+) DST=(\S+) .*?PROTO=(\w+)(?: SPT=(\d+) DPT=(\d+))?</regex>
   <order>pve_vmid,pve_chain,pve_verdict,srcip,dstip,protocol,srcport,dstport</order>
 </decoder>
+<decoder name="pve-firewall-group">
+  <prematch type="pcre2">^\d+ \d+ GROUP-\S+ \d+/\w+/\d+:\d+:\d+:\d+ [+-]\d+ IN=</prematch>
+</decoder>
+<decoder name="pve-firewall-group-fields">
+  <parent>pve-firewall-group</parent>
+  <regex type="pcre2">^\d+ \d+ (\S+) \S+ [+-]\d+ IN=\S* OUT=\S* .*?SRC=(\S+) DST=(\S+) .*?PROTO=(\w+)(?: SPT=(\d+) DPT=(\d+))?</regex>
+  <order>pve_chain,srcip,dstip,protocol,srcport,dstport</order>
+</decoder>

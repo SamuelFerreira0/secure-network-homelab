@@ -1,0 +1,20 @@
+# Volume do logall_json (2026-12-10 15:59:39)
+periodo: 2026-12-10T15:15:00 a 2026-12-10T15:59:40 (0.74 h)
+eventos: 3532 (4744/h) | tamanho: 2.6 MB (3.5 MB/h)
+extrapolacao 24 h: 84 MB | 90 dias: 7.6 GB (sem compressao)
+por agente: {'wazuh': 2383, 'pve': 468, 'admin-gestao': 241, 'glpi': 179, 'cliente-financeiro': 87, 'cliente-staff': 87, 'ficheiros': 87}
+top origens: {'10.10.70.1': 2142, 'df -P': 647, 'journald': 417, 'syscollector': 185, '/var/log/pve-firewall.log': 59}
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        40G   23G   16G  60% /
+
+# Volume do logall_json, medicao de cerca de 1 h (2026-12-10 16:13:06)
+periodo: 2026-12-10T15:15:00 a 2026-12-10T16:13:04 (0.97 h)
+eventos: 4487 (4636/h) | tamanho: 3.5 MB (3.6 MB/h)
+extrapolacao 24 h: 86 MB | 90 dias: 7.7 GB (sem compressao)
+por agente: {'wazuh': 2946, 'pve': 503, 'admin-gestao': 374, 'glpi': 249, 'ficheiros': 140, 'cliente-financeiro': 139, 'cliente-staff': 136}
+top origens: {'10.10.70.1': 2658, 'df -P': 805, 'journald': 457, 'syscollector': 412, 'last -n 20': 72}
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        40G   23G   15G  61% /
+

@@ -1,8 +1,15 @@
 [OPTIONS]
+
 enable: 1
 
 [RULES]
+
 IN ACCEPT -source 192.168.1.0/24 -p tcp -dport 8006 -log nolog
 IN ACCEPT -source 192.168.1.0/24 -p tcp -dport 22 -log nolog
 IN ACCEPT -source 100.64.0.0/10 -p tcp -dport 8006 -log nolog
 IN ACCEPT -source 100.64.0.0/10 -p tcp -dport 22 -log nolog
+
+
+[group log-smb]
+IN DROP -p tcp -dport 135,139,445 -log info
+OUT DROP -p tcp -dport 135,139,445 -log info

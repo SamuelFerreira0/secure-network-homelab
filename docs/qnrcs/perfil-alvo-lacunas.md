@@ -23,9 +23,9 @@ Esforço: B baixo, M médio, A alto. Estimativa nossa, para uma dupla com poucas
 
 | Lacuna | Subcategorias | O que a fecha | Camada ou teste | Esforço |
 |---|---|---|---|---|
-| Registos do Proxmox fora do Wazuh (resolvido em A4), SMB sem registo | PR.GA-5, PR.TP-1 | Agente Wazuh no `pve` (feito), regra explícita com registo para SMB, retenção de 90 dias | Camada 1, T22 | B |
+| Registos do Proxmox fora do Wazuh (resolvido em A4), SMB sem registo (resolvido em A6) | PR.GA-5, PR.TP-1 | Agente Wazuh no `pve` (feito), grupo `log-smb` para o SMB (feito em A6), retenção de 90 dias (feita em A6) | Camada 1, T22 (feito) | B |
 | Sem integridade dos registos | PR.TP-1 | SHA-256 diário dos ficheiros de alertas e de filtro | Camada 1 | B |
-| Os eventos de passagem da firewall não ficam guardados no Wazuh (só os que geram alerta) | DE.MC-1, PR.TP-1, DE.AE-1 | Guardar todos os eventos (`logall_json`), medir o volume por dia e definir a retenção | Camada 1, T23 | B |
+| Os eventos de passagem da firewall não ficam guardados no Wazuh (só os que geram alerta; resolvido em A5) | DE.MC-1, PR.TP-1, DE.AE-1 | Guardar todos os eventos (`logall_json`, feito em A5), cerca de 86 MB por dia numa hora de medição e retenção de 90 dias (feita em A6); a medição de 24 h fica para o T23 | Camada 1, T23 | B |
 | Sem IDS | DE.MC-1, DE.MC-7, PR.TP-4 | Suricata em modo IDS, `eve.json` para o Wazuh | Camada 3, T17 | M |
 | Sem identidade na VPN | PR.GA-3, DE.MC-3, DE.MC-7 | Script que lê o estado do WireGuard, associa a chave ao utilizador e envia ao Wazuh | Camada 4, T19 a T21 | M |
 | Sem deteção de desvio em fluxos permitidos | DE.AE-1, ID.GA-3 | NetFlow do OPNsense e coletor | Camada 2, T18, T23 | A |

@@ -21,3 +21,4 @@ OUT ACCEPT -p tcp -dport 1514 -dest 10.10.70.10
 OUT ACCEPT -p tcp -dport 22 -dest 10.10.60.10
 OUT ACCEPT -p tcp -dport 80
 OUT ACCEPT -p tcp -dport 443
+GROUP log-smb

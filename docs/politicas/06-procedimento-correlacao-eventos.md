@@ -14,7 +14,7 @@ Definir como se recolhem, correlacionam e tratam os eventos de segurança, que f
 | Agentes Wazuh (5 máquinas) | Autenticação SSH falhada | Regras 5710 e 5712 | Ativo |
 | Agentes Wazuh | Integridade de ficheiros (sistema e partilhas) | Regras 550 e 100110 | Ativo |
 | Servidor Wazuh | Agente parado ou desligado | Regras 506, 504 e 503 | Ativo |
-| Firewall do Proxmox (agente no `pve`) | Aceitações e descartes registados | `/var/log/pve-firewall.log`, decodificador `pve-firewall`, regras 100200 e 100201 | Ativo (A4) |
+| Firewall do Proxmox (agente no `pve`) | Aceitações e descartes registados | `/var/log/pve-firewall.log`, decodificadores `pve-firewall` e `pve-firewall-group`, regras 100200, 100201 e 100202 | Ativo (A4, A6) |
 | Agente Wazuh no `pve` | Alterações às regras do Proxmox e ao `sshd_config` do hipervisor | Integridade em tempo real, regras 550, 553 e 554 | Ativo (A4) |
 | Suricata (IDS) | Alertas de rede, `eve.json` | Regras ET Open | A implementar (camada 3) |
 | NetFlow | Fluxos entre zonas | Coletor open source | A implementar (camada 2) |
@@ -30,7 +30,7 @@ Definir como se recolhem, correlacionam e tratam os eventos de segurança, que f
 | 100110 (nível 12) | 20 eventos de integridade em `/srv/samba` em 30 s | Alerta |
 | 5710 e 5712 | Tentativas repetidas de SSH falhadas | Alerta |
 | 504, 506 e 503 | Agente desligado, parado e recuperado | Alerta |
-| 100200 e 100201 (níveis 3 e 5) | Evento da firewall do Proxmox e descarte | Alerta, sem resposta automática |
+| 100200, 100201 e 100202 (níveis 3 e 5) | Evento da firewall do Proxmox, descarte e descarte de SMB (100202) | Alerta, sem resposta automática |
 
 Limites da resposta automática: não bloqueia a Gestão (inclui a VPN de Gestão), a Monitorização, os gateways `.1` nem origens fora de `10.10.0.0/16`. O bloqueio dura 300 s a contar do último disparo.
 
@@ -70,5 +70,5 @@ Os eventos dos testes ficam nos ficheiros de evidência (`evidencias/`). Este re
 ## 8. Limitações
 
 - Hoje só há correlação dentro de uma fonte ou de uma regra. A correlação entre fontes depende das camadas 2 a 4.
-- O Wazuh guarda alertas, não todos os eventos (a confirmar com o `logall`).
+- Desde A5, o Wazuh guarda todos os eventos (`logall_json`) e não só os alertas.
 - Os tempos medidos de deteção são de laboratório.
