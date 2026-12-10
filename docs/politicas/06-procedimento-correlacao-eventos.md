@@ -14,7 +14,8 @@ Definir como se recolhem, correlacionam e tratam os eventos de segurança, que f
 | Agentes Wazuh (5 máquinas) | Autenticação SSH falhada | Regras 5710 e 5712 | Ativo |
 | Agentes Wazuh | Integridade de ficheiros (sistema e partilhas) | Regras 550 e 100110 | Ativo |
 | Servidor Wazuh | Agente parado ou desligado | Regras 506, 504 e 503 | Ativo |
-| Firewall do Proxmox | Descartes de política | `/var/log/pve-firewall.log`, sem envio para o Wazuh | A implementar (camada 1) |
+| Firewall do Proxmox (agente no `pve`) | Aceitações e descartes registados | `/var/log/pve-firewall.log`, decodificador `pve-firewall`, regras 100200 e 100201 | Ativo (A4) |
+| Agente Wazuh no `pve` | Alterações às regras do Proxmox e ao `sshd_config` do hipervisor | Integridade em tempo real, regras 550, 553 e 554 | Ativo (A4) |
 | Suricata (IDS) | Alertas de rede, `eve.json` | Regras ET Open | A implementar (camada 3) |
 | NetFlow | Fluxos entre zonas | Coletor open source | A implementar (camada 2) |
 | Identidade VPN | Sessões WireGuard por utilizador | Script próprio, decoders e regras próprios | A implementar (camada 4) |
@@ -29,6 +30,7 @@ Definir como se recolhem, correlacionam e tratam os eventos de segurança, que f
 | 100110 (nível 12) | 20 eventos de integridade em `/srv/samba` em 30 s | Alerta |
 | 5710 e 5712 | Tentativas repetidas de SSH falhadas | Alerta |
 | 504, 506 e 503 | Agente desligado, parado e recuperado | Alerta |
+| 100200 e 100201 (níveis 3 e 5) | Evento da firewall do Proxmox e descarte | Alerta, sem resposta automática |
 
 Limites da resposta automática: não bloqueia a Gestão (inclui a VPN de Gestão), a Monitorização, os gateways `.1` nem origens fora de `10.10.0.0/16`. O bloqueio dura 300 s a contar do último disparo.
 

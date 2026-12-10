@@ -42,9 +42,21 @@ Ficheiros `semana8-*` produzidos no hipervisor e verificados antes de entrarem a
 | `semana8-glpi-2fa.txt` | Estado do 2FA por conta do GLPI (transcrição, nomes trocados por papel) | PR.GA-3 |
 | `semana8-pve-2fa.txt` | Fatores 2FA do Proxmox (dois autenticadores TOTP e códigos de recuperação, sem segredos nem identificadores) | PR.GA-3 |
 
-## A recolher a 1 de dezembro
+## Linha de base da firewall do Proxmox
 
-Cópia de `/var/log/pve-firewall.log*` do hipervisor, antes de a rotação (7 dias) apagar o período da linha de base. Ver `docs/politicas/02-politica-registos.md`.
+| Ficheiro | Para quê | Subcategorias QNRCS |
+|---|---|---|
+| `semana10-baseline-pve-firewall-resumo.txt` | Contagem de bloqueios por dia e por VM de 15 de novembro a 10 de dezembro, recolhida a 10 de dezembro (devia ter sido a 1 de dezembro, mas o registo só roda quando tem movimento e nada se perdeu) | PR.TP-1, PR.GA-5 |
+
+Os ficheiros originais ficam fora do repositório (têm endereços internos), com soma SHA-256.
+
+## Camada 1 do QNRCS (semana 10)
+
+| Ficheiro | Para quê | Subcategorias QNRCS |
+|---|---|---|
+| `semana10-camada1-pve-wazuh.txt` | Caminho do `pve` para o Wazuh (rota, regra F27, regra em `223.fw`), agente no `pve` com deteção de alterações, decodificador, regras 100200 e 100201 e alertas reais gerados | DE.MC-1, PR.GA-5, PR.TP-1 |
+| `semana10-inventario-regras-opnsense.txt` | Inventário de todas as regras do OPNsense (interface, ação, origem, destino, registo): todas as regras ativas registam | DE.MC-1, PR.TP-1 |
+| `semana10-opnsense-wan-estatica.txt` | WAN do OPNsense com IP estático, gateway e DNS (o IP por DHCP tinha mudado) | PR.GA-5 |
 
 ## A partir da semana 9
 

@@ -1,0 +1,9 @@
+<decoder name="pve-firewall">
+  <prematch type="pcre2">^\d+ \d+ \S+ \d+/\w+/\d+:\d+:\d+:\d+ [+-]\d+ (?:policy )?\w+: IN=</prematch>
+</decoder>
+
+<decoder name="pve-firewall-fields">
+  <parent>pve-firewall</parent>
+  <regex type="pcre2">^(\d+) \d+ (\S+) \d+/\w+/\d+:\d+:\d+:\d+ [+-]\d+ (?:policy )?(\w+): IN=\S* OUT=\S* .*?SRC=(\S+) DST=(\S+) .*?PROTO=(\w+)(?: SPT=(\d+) DPT=(\d+))?</regex>
+  <order>pve_vmid,pve_chain,pve_verdict,srcip,dstip,protocol,srcport,dstport</order>
+</decoder>

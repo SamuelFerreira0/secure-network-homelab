@@ -1,0 +1,51 @@
+# Resumo da firewall do Proxmox (pve-firewall.log), cópia de 2026-12-10
+# Contagem de linhas por dia, VM ou contentor (vmid; 0 é o anfitrião, onde as linhas são do serviço) e veredicto. Sem endereços nem portas.
+# Ficheiros originais guardados fora do repositório, com soma SHA-256. Período coberto: 15 de novembro a 10 de dezembro de 2026.
+
+dia | vmid | veredicto | linhas
+2026-11-15 | 0 | received | 1
+2026-11-15 | 0 | starting | 1
+2026-11-15 | 0 | stopping | 1
+2026-11-15 | 214 | DROP | 36
+2026-11-18 | 0 | received | 2
+2026-11-18 | 0 | starting | 3
+2026-11-18 | 0 | stopping | 2
+2026-11-18 | 211 | DROP | 22
+2026-11-18 | 214 | DROP | 198
+2026-11-19 | 0 | received | 2
+2026-11-19 | 0 | starting | 1
+2026-11-19 | 0 | stopping | 2
+2026-11-19 | 214 | DROP | 24
+2026-11-20 | 0 | received | 2
+2026-11-20 | 0 | starting | 3
+2026-11-20 | 0 | stopping | 2
+2026-11-20 | 211 | DROP | 53
+2026-11-20 | 212 | DROP | 8
+2026-11-20 | 213 | DROP | 8
+2026-11-20 | 214 | DROP | 112
+2026-11-20 | 221 | DROP | 10
+2026-11-20 | 222 | DROP | 8
+2026-11-21 | 0 | received | 4
+2026-11-21 | 0 | starting | 3
+2026-11-21 | 0 | stopping | 4
+2026-11-21 | 211 | DROP | 60
+2026-11-21 | 214 | DROP | 174
+2026-11-23 | 0 | received | 2
+2026-11-23 | 0 | starting | 3
+2026-11-23 | 0 | stopping | 2
+2026-11-23 | 211 | DROP | 143
+2026-11-23 | 214 | DROP | 198
+2026-11-24 | 0 | received | 3
+2026-11-24 | 0 | starting | 3
+2026-11-24 | 0 | stopping | 3
+2026-11-24 | 211 | DROP | 50
+2026-11-24 | 214 | DROP | 283
+2026-11-24 | 230 | DROP | 1
+2026-11-25 | 0 | received | 2
+2026-11-25 | 0 | starting | 1
+2026-11-25 | 0 | stopping | 2
+2026-11-25 | 214 | DROP | 12
+2026-12-10 | 0 | received | 1
+2026-12-10 | 0 | starting | 2
+2026-12-10 | 0 | stopping | 1
+2026-12-10 | 214 | DROP | 5

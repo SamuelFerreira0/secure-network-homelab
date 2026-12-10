@@ -1,0 +1,81 @@
+# Inventario das regras do OPNsense em 10 dez 2026 (interface | acao | protocolo | origem | destino | registo | descricao)
+CONVIDADOS | block | any | any | any | LOG | Bloqueio geral Convidados
+CONVIDADOS | pass | TCP/UDP | any | RFC1918:P_CONVIDADOS | LOG | Convidados a Internet
+CONVIDADOS,FINANCEIRO,GESTAO,STAFF | pass | UDP | any:68 | any:67 | LOG | DHCP
+DMZ | block | any | any | any | LOG | Bloqueio geral DMZ
+DMZ | pass | TCP | opt6 | H_GLPI:https | LOG | Portal a GLPI
+DMZ | pass | TCP/UDP | opt6 | opt6ip:domain | LOG | DMZ a DNS
+DMZ,FINANCEIRO,SERVIDORES,STAFF,VPN | block | any | H_BLOQUEADOS | any | LOG | Resposta automatica Wazuh
+FINANCEIRO | block | any | any | any | LOG | Bloqueio geral Financeiro
+FINANCEIRO | pass | TCP | any | H_FICHEIROS:microsoft-ds | LOG | Financeiro a Ficheiros
+FINANCEIRO | pass | TCP | any | H_GLPI:https | LOG | Financeiro a GLPI
+FINANCEIRO | pass | TCP | any | H_WAZUH:P_WAZUH | LOG | Financeiro a Wazuh
+FINANCEIRO | pass | TCP | any | RFC1918:https | LOG | Financeiro a Internet
+FINANCEIRO | pass | TCP/UDP | any | H_DNS:domain | LOG | OFF | Financeiro a DNS
+FINANCEIRO | pass | TCP/UDP | opt3 | (self):domain | LOG | DNS para OPNsense
+FINANCEIRO | pass | UDP | opt3 | (self):ntp | LOG | NTP para o OPNsense
+GESTAO | block | any | any | any | LOG | Bloqueio geral Gestao
+GESTAO | pass | TCP | any | (self):https | LOG | Admin FW GUI
+GESTAO | pass | TCP | any | (self):ssh | LOG | Admin FW SSH
+GESTAO | pass | TCP | any | 10.10.20.0/24:ssh | LOG | Gestao a Servidores SSH
+GESTAO | pass | TCP | any | 10.10.60.0/24:ssh | LOG | Gestao a DMZ SSH
+GESTAO | pass | TCP | any | H_FICHEIROS:microsoft-ds | LOG | Gestao a Ficheiros
+GESTAO | pass | TCP | any | H_GLPI:https | LOG | Gestao a GLPI
+GESTAO | pass | TCP | any | H_WAZUH:P_WAZUH | LOG | Gestao a Wazuh (agentes)
+GESTAO | pass | TCP | any | H_WAZUH:https | LOG | Gestao a Wazuh
+GESTAO | pass | TCP | any | RFC1918:P_WEB | LOG | Gestao a Internet
+GESTAO | pass | TCP | opt1 | H_WAZUH:ssh | LOG | Gestao a Wazuh (SSH)
+GESTAO | pass | TCP/UDP | opt1 | (self):domain | LOG | DNS para o OPNsense
+GESTAO | pass | UDP | opt1 | (self):ntp | LOG | NTP para o OPNsense
+MONITORIZACAO | block | any | opt7 | any | LOG | Bloqueio geral Monitorizacao
+MONITORIZACAO | pass | TCP | H_WAZUH | opt7ip:https | LOG | Wazuh - API do OPNsense (resposta automatica)
+MONITORIZACAO | pass | TCP | opt7 | RFC1918:P_WEB | LOG | Monitorizacao a Internet
+MONITORIZACAO | pass | TCP/UDP | opt7 | opt7ip:domain | LOG | Monitorizacao a DNS
+MONITORIZACAO | pass | UDP | opt7 | opt7ip:ntp | LOG | Monitorizacao a NTP
+SERVIDORES | block | any | any | any | LOG | Bloqueio Geral Servidores
+SERVIDORES | pass | TCP | any | H_WAZUH:P_WAZUH | LOG | Agentes a Wazuh
+SERVIDORES | pass | TCP | opt2 | H_REPOS:P_WEB | LOG | Servidores a Repositorios apt (H_REPOS)
+SERVIDORES | pass | TCP/UDP | opt2 | (self):domain | LOG | DNS para o OPNsense
+SERVIDORES | pass | UDP | opt2 | (self):ntp | LOG | NTP para o OPNsense
+STAFF | block | any | any | any | LOG | Bloqueio geral Staff
+STAFF | pass | TCP | any | H_FICHEIROS:microsoft-ds | LOG | Staff a Ficheiros
+STAFF | pass | TCP | any | H_GLPI:https | LOG | Staff a GLPI
+STAFF | pass | TCP | any | H_WAZUH:P_WAZUH | LOG | Staff a Wazuh
+STAFF | pass | TCP | any | RFC1918:P_WEB | LOG | Staff a Internet
+STAFF | pass | TCP/UDP | any | H_DNS:domain | LOG | OFF | Staff a DNS
+STAFF | pass | TCP/UDP | opt4 | (self):domain | LOG | DNS para o OPNsense
+STAFF | pass | UDP | opt4 | (self):ntp | LOG | NTP para o OPNsense
+WireGuard (Group) | pass | TCP | H_VPN_FINANCEIRO | H_FICHEIROS:microsoft-ds | LOG | VPN Financeiro - ficheiros SMB
+WireGuard (Group) | pass | TCP | H_VPN_FINANCEIRO | H_GLPI:https | LOG | VPN Financeiro - glpi HTTPS
+WireGuard (Group) | pass | TCP | H_VPN_GESTAO | H_FICHEIROS:microsoft-ds | LOG | VPN Gestao - ficheiros SMB
+WireGuard (Group) | pass | TCP | H_VPN_GESTAO | H_GLPI:https | LOG | VPN Gestao - glpi HTTPS
+WireGuard (Group) | pass | TCP | H_VPN_GESTAO | H_WAZUH:https | LOG | VPN Gestao - wazuh painel
+WireGuard (Group) | pass | TCP | H_VPN_GESTAO | H_WAZUH:ssh | LOG | VPN Gestao - wazuh SSH
+WireGuard (Group) | pass | TCP | H_VPN_GESTAO | opt2:ssh | LOG | VPN Gestao - servidores SSH
+WireGuard (Group) | pass | TCP | H_VPN_GESTAO | opt6:ssh | LOG | VPN Gestao - DMZ SSH
+WireGuard (Group) | pass | TCP | H_VPN_STAFF | H_FICHEIROS:microsoft-ds | LOG | VPN Staff - ficheiros SMB
+WireGuard (Group) | pass | TCP | H_VPN_STAFF | H_GLPI:https | LOG | VPN Staff - glpi HTTPS
+WireGuard (Group) | pass | TCP/UDP | 10.10.90.0/24 | (self):domain | LOG | VPN - OPNsense DNS
+wan | pass | TCP | 192.168.1.10/32 | 10.10.70.10/32:P_WAZUH | LOG | F27 pve agente Wazuh 1514
+wan | pass | TCP | any | 10.10.60.10/32:P_WEB | LOG | NAT portal  (WAN a portal )
+wan | pass | UDP | any | wanip:51820 | LOG | WireGuard entrada
+
+RESUMO (interface, acao, registo): numero de regras ativas
+('CONVIDADOS', 'block', 'LOG') 1
+('CONVIDADOS', 'pass', 'LOG') 1
+('CONVIDADOS,FINANCEIRO,GESTAO,STAFF', 'pass', 'LOG') 1
+('DMZ', 'block', 'LOG') 1
+('DMZ', 'pass', 'LOG') 2
+('DMZ,FINANCEIRO,SERVIDORES,STAFF,VPN', 'block', 'LOG') 1
+('FINANCEIRO', 'block', 'LOG') 1
+('FINANCEIRO', 'pass', 'LOG') 6
+('GESTAO', 'block', 'LOG') 1
+('GESTAO', 'pass', 'LOG') 12
+('MONITORIZACAO', 'block', 'LOG') 1
+('MONITORIZACAO', 'pass', 'LOG') 4
+('SERVIDORES', 'block', 'LOG') 1
+('SERVIDORES', 'pass', 'LOG') 4
+('STAFF', 'block', 'LOG') 1
+('STAFF', 'pass', 'LOG') 6
+('WireGuard (Group)', 'pass', 'LOG') 11
+('wan', 'pass', 'LOG') 3

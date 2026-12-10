@@ -1,0 +1,4 @@
+# WAN do OPNsense com IP estatico, gateway e DNS (10 dez 2026)
+WAN: {'if': 'vtnet0', 'ipaddr': '192.168.1.199', 'subnet': '24', 'gateway': ''}
+Gateways: [('WAN_GW', '192.168.1.1', 'wan', 'monitorizacao-desligada')]
+DNS do sistema: ['9.9.9.9', '149.112.112.112']

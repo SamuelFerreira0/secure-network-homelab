@@ -1,6 +1,6 @@
 # Modelo de referência de fluxos
 
-Documento 1 de 6 (rascunho de 24 de novembro de 2026). Serve de evidência para DE.AE-1, ID.GA-3 e PR.GA-5 (alinhada com o QNRCS, Quadro de Avaliação de Capacidades do CNCS). Versão 1.
+Documento 1 de 6 (rascunho de 24 de novembro de 2026). Serve de evidência para DE.AE-1, ID.GA-3 e PR.GA-5 (alinhada com o QNRCS, Quadro de Avaliação de Capacidades do CNCS). Versão 2.
 
 ## 1. Objetivo e âmbito
 
@@ -49,17 +49,20 @@ O modelo de referência descreve os fluxos de comunicação que a organização 
 | F24 | VPN (por perfil) | Zonas internas | As regras do departamento do perfil | Âmbito mínimo do acesso remoto |
 | F25 | Rede do computador e Tailscale | Hipervisor | TCP 22 e 8006 | Administração do laboratório (firewall do Proxmox, `cluster.fw`) |
 | F26 | Zonas internas | Internet | DNS 53 e 853 bloqueados (exceto Convidados) | DNS forçado |
+| F27 | Hipervisor (`pve`, `192.168.1.10`) | `wazuh` | TCP 1514, por rota estática `10.10.70.10/32` via a WAN do OPNsense | Agente Wazuh do hipervisor: registos da firewall do Proxmox e alterações às suas regras (registo A4) |
 
 Notas:
 
 - F20 a F23 mudaram na semana 8: o portal tem agora firewall do Proxmox (entrada 80 e 443, saída só DNS e `glpi:443`) e o proxy só encaminha os caminhos do Self-Service (registo A1 e A2, documento 4).
-- F25 é um caminho de gestão fora do OPNsense e não é monitorizado pelo Wazuh. Fica declarado como limitação.
+- F25 é um caminho de gestão fora do OPNsense. Desde A4, o Wazuh vê as alterações às regras do Proxmox e ao `sshd_config` do hipervisor e os registos da firewall do Proxmox. As sessões SSH e do painel (8006) no hipervisor ficam por verificar.
 - O DNS sobre HTTPS (443) não se distingue por porta, por isso F26 não o cobre.
+- F27 (A4) é, a par de F20, o único fluxo que entra pela WAN para uma zona interna. A regra na WAN não usa `reply-to`: a resposta volta diretamente ao `pve`, que está na mesma rede que a WAN.
 - `H_REPOS` (F15) resolve nomes para IP de CDN partilhados, por isso permite mais destinos do que os repositórios pretendidos. Limitação declarada.
 
 ## 4. Como se deteta um desvio
 
 - **Hoje:** o tráfego bloqueado fica registado no OPNsense e no Wazuh. A regra 100100 (15 bloqueios da mesma origem interna em 30 s) deteta varrimentos e comunicações proibidas, e a resposta automática bloqueia a origem durante 5 minutos.
+- **Desde A4:** os registos da firewall do Proxmox (aceitações e descartes com registo) e as alterações às regras do Proxmox e ao `sshd_config` do hipervisor chegam ao Wazuh (regras 100200, 100201 e 550). Dá visibilidade ao tráfego entre máquinas da mesma VLAN que a firewall do Proxmox descarta e que o OPNsense nunca vê (ponto cego 3). O SMB (135, 139 e 445) é descartado sem registo até se acrescentar a regra explícita prevista em R1.
 - **Lacuna (ponto cego 1):** o tráfego permitido, mas fora do padrão normal (por exemplo, uma cópia em massa de uma partilha por uma porta já permitida), não é detetado.
 - **Previsto:** NetFlow no OPNsense (camada 2) e a linha de base de 24 h de tráfego normal (T23) para comparar com o modelo. T18 testa a exfiltração por volume.
 
@@ -70,6 +73,7 @@ O modelo revê-se com as regras (documento 4): no fim de cada semana de projeto 
 | Versão | Data | Alteração |
 |---|---|---|
 | 1 | 2026-11-24 | Formalização da matriz de fluxos do projeto, com as alterações do portal da semana 8 |
+| 2 | 2026-12-10 | Fluxo F27 (`pve` para o Wazuh) e atualização da nota de F25, registo A4 |
 
 ## 6. Limitações
 

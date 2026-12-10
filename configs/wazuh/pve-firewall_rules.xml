@@ -1,0 +1,12 @@
+<group name="local,pve_firewall,firewall,">
+  <rule id="100200" level="3">
+    <decoded_as>pve-firewall</decoded_as>
+    <description>Proxmox firewall: $(pve_verdict) em $(pve_chain), $(srcip) para $(dstip):$(dstport)</description>
+  </rule>
+
+  <rule id="100201" level="5">
+    <if_sid>100200</if_sid>
+    <field name="pve_verdict">^DROP$|^REJECT$</field>
+    <description>Proxmox firewall bloqueou trafego: vmid $(pve_vmid), $(srcip) para $(dstip):$(dstport)</description>
+  </rule>
+</group>

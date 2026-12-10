@@ -23,6 +23,8 @@ iface vmbr0 inet static
 	bridge-fd 0
 	bridge-vlan-aware yes
 	bridge-vids 2-4094
+	post-up ip route replace 10.10.70.10/32 via 192.168.1.199
+	post-down ip route del 10.10.70.10/32 via 192.168.1.199
 
 auto vmbr1
 iface vmbr1 inet manual

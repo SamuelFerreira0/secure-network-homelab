@@ -1,0 +1,77 @@
+# Camada 1, parte pve: caminho pve para Wazuh, agente, FIM e decodificador (10 dez 2026)
+
+== Rota permanente (interfaces) ==
+26:	post-up ip route replace 10.10.70.10/32 via 192.168.1.199
+27:	post-down ip route del 10.10.70.10/32 via 192.168.1.199
+10.10.70.10 via 192.168.1.199 dev vmbr0 src 192.168.1.10 uid 0 
+
+== Regra do pve em 223.fw ==
+15:IN ACCEPT -p tcp -dport 1514 -source 192.168.1.10 -log info
+
+== Agente no pve ==
+Version: 4.14.9-1
+hold: wazuh-agent
+servico: active
+
+== ossec.conf (bloco acrescentado) ==
+208-  <localfile>
+209-    <log_format>syslog</log_format>
+210:    <location>/var/log/pve-firewall.log</location>
+211-  </localfile>
+212-  <syscheck>
+213-    <directories check_all="yes" realtime="yes" report_changes="yes">/etc/pve/firewall</directories>
+214-    <directories check_all="yes" realtime="yes">/etc/ssh/sshd_config</directories>
+215-    <directories check_all="yes" realtime="yes">/etc/ssh/sshd_config.d</directories>
+216-  </syscheck>
+217-</ossec_config>
+
+== Decodificador e regras (manager) ==
+<decoder name="pve-firewall">
+  <prematch type="pcre2">^\d+ \d+ \S+ \d+/\w+/\d+:\d+:\d+:\d+ [+-]\d+ (?:policy )?\w+: IN=</prematch>
+</decoder>
+
+<decoder name="pve-firewall-fields">
+  <parent>pve-firewall</parent>
+  <regex type="pcre2">^(\d+) \d+ (\S+) \d+/\w+/\d+:\d+:\d+:\d+ [+-]\d+ (?:policy )?(\w+): IN=\S* OUT=\S* .*?SRC=(\S+) DST=(\S+) .*?PROTO=(\w+)(?: SPT=(\d+) DPT=(\d+))?</regex>
+  <order>pve_vmid,pve_chain,pve_verdict,srcip,dstip,protocol,srcport,dstport</order>
+</decoder>
+<group name="local,pve_firewall,firewall,">
+  <rule id="100200" level="3">
+    <decoded_as>pve-firewall</decoded_as>
+    <description>Proxmox firewall: $(pve_verdict) em $(pve_chain), $(srcip) para $(dstip):$(dstport)</description>
+  </rule>
+
+  <rule id="100201" level="5">
+    <if_sid>100200</if_sid>
+    <field name="pve_verdict">^DROP$|^REJECT$</field>
+    <description>Proxmox firewall bloqueou trafego: vmid $(pve_vmid), $(srcip) para $(dstip):$(dstport)</description>
+  </rule>
+</group>
+
+== Agentes no manager ==
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: ficheiros, IP: any, Active
+   ID: 002, Name: glpi, IP: any, Active
+   ID: 003, Name: admin-gestao, IP: any, Active
+   ID: 004, Name: cliente-financeiro, IP: any, Active
+   ID: 005, Name: cliente-staff, IP: any, Active
+   ID: 006, Name: pve, IP: 192.168.1.10, Active
+
+List of agentless devices:
+
+== Alertas do agente pve (regras 100200, 550, 553, 554) ==
+2026-12-10T14:20:00 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:20:00 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:20:00 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:20:00 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:20:00 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:20:00 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:20:00 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:20:32 100200 nivel 3 Proxmox firewall: ACCEPT em tap223i0-IN, 192.168.1.10 para 10.10.70.10:1514 
+2026-12-10T14:25:48 554 nivel 5 File added to the system. /etc/ssh/sshd_config.d/99-teste-fim.conf
+2026-12-10T14:25:48 554 nivel 5 File added to the system. /etc/pve/firewall/teste-fim.txt
+2026-12-10T14:26:13 553 nivel 7 File deleted. /etc/ssh/sshd_config.d/99-teste-fim.conf
+2026-12-10T14:26:13 553 nivel 7 File deleted. /etc/pve/firewall/teste-fim.txt
+2026-12-10T14:27:30 550 nivel 7 Integrity checksum changed. /etc/pve/firewall/cluster.fw
+2026-12-10T14:27:56 550 nivel 7 Integrity checksum changed. /etc/pve/firewall/cluster.fw
