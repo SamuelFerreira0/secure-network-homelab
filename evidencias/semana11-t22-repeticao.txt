@@ -1,0 +1,23 @@
+T22 Ligação entre duas VMs da mesma VLAN: bloqueio da firewall do Proxmox visível no Wazuh, 5 repetições (2026-12-27)
+
+Montagem
+Origem: VM glpi (222, 10.10.20.30), VLAN 20. Destino: OPNsense na mesma VLAN (10.10.20.1), sem regra explícita de SMB no Proxmox. Em cada ronda: 5 ligações TCP à porta 445 e 5 à porta 8080 (nc -z -w1 a partir da 222, em alternância).
+A 8080 é o controlo. Na cadeia PVEFW-Drop do Proxmox a regra "-p tcp -m multiport --dports 135,139,445 -j DROP" não regista (iptables -S PVEFW-Drop); por omissão o SMB é descartado em silêncio, e a 8080 cai na política final, que regista. O grupo log-smb (A6) é o que faz o SMB ser registado.
+Em cada ronda mediram-se: linhas novas no pve-firewall.log com destino 10.10.20.1 e DPT=445 ou DPT=8080, variação do contador da regra de descarte da 445 na PVEFW-Drop, alertas novos das regras 100201 (8080) e 100202 (445) no Wazuh e a hora do primeiro de cada um. Pausa de 30 s entre o fim das ligações e a leitura final.
+
+Resultados
+Ronda  Início     Log 445  Log 8080  PVEFW-Drop 445  Alertas 100201  Alertas 100202  Primeiro alerta
+1      21:58:45   6        5         0               5               6               21:58:48.574
+2      21:59:43   5        5         0               5               5               21:59:46.579
+3      22:00:41   5        5         0               5               5               22:00:44.583
+4      22:01:39   5        5         0               5               5               22:01:42.587
+5      22:02:37   5        6         0               6               5               22:02:40.595
+Total 445: 26 linhas no log e 26 alertas 100202. Total 8080: 26 linhas no log e 26 alertas 100201. Todas as linhas registadas viraram alerta no Wazuh.
+Atraso do início das ligações ao primeiro alerta: 3,57 a 3,60 s em todas as rondas. O início tem resolução de 1 s e é anterior à chamada ao agente da VM, por isso o valor correto a citar é cerca de 3,6 s com incerteza de 1 s.
+O contador da PVEFW-Drop para a 445 não variou em nenhuma ronda: com o grupo log-smb o descarte e o registo acontecem antes.
+
+Limites
+Em duas rondas houve uma linha a mais numa das portas (445 na ronda 1, 8080 na ronda 5). Hipótese, não confirmada: retransmissão do SYN da última ligação.
+Um só par de origem e destino, na mesma VLAN, com o OPNsense como destino (como o teste de 10 de dezembro sem regra explícita). O destino ficheiros (10.10.20.20) tem regras explícitas e não foi usado nesta série.
+Só o tráfego dentro da VLAN 20. O resultado não vale para as outras VLAN.
+O atraso mede-se a partir de um relógio de 1 s de resolução.
