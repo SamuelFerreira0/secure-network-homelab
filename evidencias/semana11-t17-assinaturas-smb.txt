@@ -1,0 +1,16 @@
+T17 Movimento lateral por porta permitida: assinaturas conhecidas de Staff para ficheiros:445 (2026-12-27)
+
+Teste
+Origem: posto Staff (VM 213, 10.10.40.100). Destino: ficheiros (10.10.20.20), porta 445, permitida pela firewall. Suricata em modo IDS na interface da VLAN 20 com os conjuntos ET Open emerging-exploit, emerging-exploit_kit, emerging-netbios e emerging-scan.
+Comando: nmap -Pn -p 445 --script smb-vuln-ms17-010,smb-security-mode,smb-os-discovery,smb-enum-shares 10.10.20.20
+Antes: 10 alertas no eve.json (todos da regra de teste, já desativada) e 7 alertas 100300 no Wazuh.
+Depois (10 s): 10 alertas no eve.json e 7 alertas 100300. Nenhum alerta novo.
+Os scripts smb não imprimiram resultado, só a porta aberta: negoceiam por SMBv1 e o servidor só aceita SMB 3.1.1.
+
+Conclusão
+Com estes conjuntos de regras e um servidor só SMBv3, as ferramentas usadas não disparam nenhuma assinatura. O teste não exercita a deteção por assinatura, por isso não mostra que a Suricata deteta ou não deteta este ataque.
+O que está provado sobre o ponto cego 1 vem do teste de visibilidade (semana11-suricata-depois.txt): a Suricata vê o tráfego SMB permitido de Staff para ficheiros, com origem, destino e interface, e o alerta chega ao Wazuh (regra 100300). T17 fica como parcial: visibilidade provada, deteção por assinatura não demonstrada.
+
+Limites
+Regras locais com palavras-chave SMB (por exemplo acesso às partilhas ADMIN$ e IPC$) não foram tentadas: o separador User defined do OPNsense só aceita campos de IP e a alternativa é um conjunto de regras criado à mão fora do config.xml, com risco de colisão com o carregamento dos conjuntos ET.
+O servidor ficheiros só aceita SMB 3.1.1, o que reduz a superfície, mas também deixa de exercitar as assinaturas SMBv1 dos conjuntos ET.
