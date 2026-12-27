@@ -1,0 +1,32 @@
+T21 Varrimento a partir da VPN: deteção, identificação do utilizador e bloqueio automático (2026-12-27)
+
+Montagem
+Origem: peer de teste teste-pve (10.10.90.50), cliente WireGuard temporário no host Proxmox (interface wgtest).
+Acrescentado ao cliente o destino 10.10.20.20/32 nos allowed-ips e uma rota /32 para o poder alcançar. Nada mais no host.
+Ação: nmap -Pn -sS -p 1-100 10.10.20.20 (100 portas TCP, cerca de 21 s). Resultado em todas as rondas: 100 portas filtered (a firewall descarta sem resposta).
+Cadeia: firewall do OPNsense regista os bloqueios, o Wazuh regra 100100 (15 bloqueios em 30 s da mesma origem em 10.10.0.0/16), regra filha 100320 (identifica o utilizador pelo IP do peer), resposta ativa opn-block (acrescenta a origem ao alias H_BLOQUEADOS durante 300 s).
+Regra do alias no OPNsense: block drop in log quick, interfaces wg0, vlan02, vlan03, vlan04 e vlan06. Não cobre a VLAN 05 (Convidados).
+O script opn-block ignora origens fora de 10.10.0.0/16, a gestão (10.10.10.0/24), a monitorização (10.10.70.0/24), os perfis de administração da VPN (10.10.90.10 a .19) e os endereços .1.
+
+Resultados (5 rondas, cada uma depois de o bloqueio da anterior expirar)
+Ronda  Início     1.º alerta 100320   Bloqueio (add)  Levantamento (delete)  Atraso até ao alerta
+1      20:31:19   20:31:46.859        20:31:47        20:36:47               27,9 s
+2      20:37:01   20:37:03.348        20:37:03        20:42:23                2,3 s
+3      20:42:34   20:42:36.884        20:42:37        20:47:56                2,9 s
+4      20:48:14   20:48:16.623        20:48:16        20:53:34                2,6 s
+5      20:53:48   20:53:51.137        20:53:51        20:59:09                3,1 s
+O início vem de um relógio com resolução de 1 s, por isso os atrasos têm incerteza de cerca de 1 s.
+Ronda 2 a 5: média 2,7 s, desvio padrão 0,3 s. As 5 rondas: média 7,8 s, desvio padrão 11,2 s, por causa da ronda 1.
+Ronda 1: o alerta só apareceu depois de o varrimento acabar (cerca das 20:31:40) e foi um só alerta. Foi a primeira ronda depois de reiniciar o manager do Wazuh (cerca das 20:30). Hipótese, não confirmada: arranque do Wazuh.
+Uma tentativa anterior só com a regra 100100 (20:20:47, alerta às 20:20:49.742, add às 20:20:50, delete às 20:25:50) não conta para a série.
+Alerta com identidade: "VPN: varrimento ou comunicacao proibida a partir do utilizador teste-pve (10.10.90.50)", nível 12, T1046.
+O bloqueio acabou sozinho em todas as rondas, 300 a 302 s depois do último alerta: o temporizador recomeça a cada alerta repetido, por isso o bloqueio dura enquanto o varrimento continuar.
+Cada ronda gerou cerca de 14 a 15 alertas 100320 (1 na ronda 1). O opn-block repete a tentativa e responde "abort ou ja bloqueado", sem efeito.
+
+Limites
+Não ficou demonstrado que o bloqueio corte tráfego permitido: as portas varridas já eram descartadas pela firewall antes do bloqueio.
+A identidade vem do IP fixo do peer: há uma regra filha por peer e só é individual se cada utilizador tiver o seu próprio peer. Um perfil partilhado aparece com o nome do peer.
+A resposta ativa passou a ligar também à regra 100320 (rules_id 100100,100320 no ossec.conf do manager).
+Sem alerta duplicado resolvido: o ruído de 14 a 15 alertas por varrimento mantém-se.
+A VLAN 05 (Convidados) não tem a regra do alias.
+Teste só com um peer e um alvo.

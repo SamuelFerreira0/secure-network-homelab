@@ -1,0 +1,10 @@
+<group name="local,vpn,identidade,">
+  <rule id="100320" level="12">
+    <if_sid>100100</if_sid>
+    <srcip>10.10.90.50</srcip>
+    <description>VPN: varrimento ou comunicacao proibida a partir do utilizador teste-pve (10.10.90.50)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+</group>
