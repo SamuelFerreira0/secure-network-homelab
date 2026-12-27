@@ -1,0 +1,23 @@
+Camada 4 (identidade e sessão da VPN), 2026-12-27
+
+Desenho
+Script no OPNsense (/usr/local/bin/wg-sessao.sh) lê wg show wg0 latest-handshakes e compara a idade do handshake com um limiar de 180 s. Quando o estado de um peer muda (up ou down) escreve uma linha no syslog com o tag wireguard: SESSAO utilizador=... estado=... chave=... endpoint=...
+O utilizador vem de um ficheiro de mapa chave pública para nome (/usr/local/etc/wg-sessao.mapa). Peers sem entrada ficam com utilizador=desconhecido.
+Execução de minuto a minuto: ação configd actions_wgsessao.conf (configctl wgsessao run) e tarefa no Cron do OPNsense (crontab do utilizador nobody).
+Envio ao Wazuh: aplicação wireguard acrescentada ao destino remoto wazuh (filterlog, suricata e wireguard).
+Regras Wazuh em /var/ossec/etc/rules/wireguard_rules.xml: 100310 (base, nível 3), 100311 (utilizador desconhecido, nível 8), 100312 (sessão aberta, nível 5), 100313 (sessão terminada ou inativa, nível 5).
+
+Resultados
+15:47:49 primeiro evento gerado à mão (utilizador=teste-pve, estado=up), só no log local.
+16:21:14 evento chega ao arquivo do Wazuh depois de acrescentar wireguard ao destino remoto. Sem regra ainda: "No decoder matched".
+wazuh-logtest com três linhas: 100312 (up, nível 5), 100313 (down, nível 5), 100311 (desconhecido, nível 8).
+17:15:12 evento up, alerta 100312 às 17:15:28.
+Corte do cliente às 17:18:02. Script corrido à mão às 17:21:22, alerta 100313 às 17:21:22.
+Execução automática: alertas 100312 às 17:41:00 e 17:51:00 (contadores 2 e 3), sempre ao segundo zero, sem intervenção.
+Às 17:49:13 o log do WireGuard regista a instância wg0 a arrancar. Causa não identificada.
+
+Limites
+O fim da sessão é inferido pela falta de handshake (limiar de 180 s mais até 60 s do agendamento). O WireGuard não envia fecho de sessão.
+Eventos de sessão só existem para peers conhecidos do script. A identidade depende do ficheiro de mapa.
+Sem MFA. O peer teste-pve e a interface wgtest no host Proxmox foram criados para o teste.
+O script, o mapa e o ficheiro da ação vivem fora do config.xml do OPNsense.
