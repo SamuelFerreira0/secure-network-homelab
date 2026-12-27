@@ -1,0 +1,13 @@
+Medição no OPNsense (VM 100) antes de ativar o Suricata
+Data e hora: 2026-12-27, 15:02 (transcrito do ecrã da consola)
+Estado: sem tráfego de teste, uptime 0+00:23:18
+
+top -b | head -12
+load averages: 0.48, 0.40, 0.28
+57 processes: 1 running, 56 sleeping
+CPU: 1.0% user, 0.0% nice, 0.5% system, 0.1% interrupt, 98.4% idle
+Mem: 157M Active, 18M Inact, 422M Wired, 223M Buf, 3317M Free
+Swap: 8192M Total, 8192M Free
+
+sysctl hw.physmem
+hw.physmem: 4250337280
