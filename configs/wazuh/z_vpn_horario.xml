@@ -1,0 +1,13 @@
+<group name="wireguard,vpn,horario,">
+  <rule id="100330" level="10">
+    <if_sid>100312</if_sid>
+    <weekday>weekdays</weekday>
+    <time>8 pm - 8 am</time>
+    <description>VPN WireGuard: sessao aberta fora do horario de referencia (dias uteis, 08:00 as 20:00)</description>
+  </rule>
+  <rule id="100331" level="10">
+    <if_sid>100312</if_sid>
+    <weekday>weekends</weekday>
+    <description>VPN WireGuard: sessao aberta ao fim de semana, fora do horario de referencia</description>
+  </rule>
+</group>

@@ -1,0 +1,42 @@
+T20 parte (a): sessao VPN fora do horario de referencia (camada 4)
+Data: 2026-12-27 (domingo), hora do servidor Wazuh = UTC = Lisboa (inverno)
+
+Regra: /var/ossec/etc/rules/z_vpn_horario.xml (copia em configs/wazuh/z_vpn_horario.xml)
+  100330 nivel 10, filha de 100312, dias uteis, 8 pm - 8 am (NAO TESTADA, falta dia util)
+  100331 nivel 10, filha de 100312, fim de semana
+Horario de referencia: documento 3 (dias uteis, 08:00 as 20:00), proposta nossa a validar.
+Validacao: wazuh-analysisd -t sem avisos; manager active.
+
+Procedimento: pve (peer teste-pve, 10.10.90.50) envia 3 pings para 10.10.90.1 (abre a sessao);
+a regra 100331 deve disparar; a ronda seguinte so comeca depois do evento down (100313).
+O atraso inclui cerca de 2 s dos pings e a amostragem de 1 minuto do cron do wg-sessao.sh.
+
+Ensaio previo (nao contado): ping 22:14:18, alerta 100331 22:15:00.
+
+Resultado (/root/t20.log):
+ronda 1 inicio 22:18:11
+ronda 1 alerta=2026-12-27T22:19:00.091+0000 utilizador=teste-pve atraso=48.8s novos=1
+ronda 1 down detetado 22:22:03
+ronda 2 inicio 22:22:05
+ronda 2 alerta=2026-12-27T22:23:00.305+0000 utilizador=teste-pve atraso=55.0s novos=1
+ronda 2 down detetado 22:26:03
+ronda 3 inicio 22:26:05
+ronda 3 alerta=2026-12-27T22:27:00.114+0000 utilizador=teste-pve atraso=54.9s novos=1
+ronda 3 down detetado 22:30:04
+ronda 4 inicio 22:30:06
+ronda 4 alerta=2026-12-27T22:31:00.102+0000 utilizador=teste-pve atraso=53.6s novos=1
+ronda 4 down detetado 22:34:05
+ronda 5 inicio 22:34:07
+ronda 5 alerta=2026-12-27T22:35:00.349+0000 utilizador=teste-pve atraso=53.0s novos=1
+ronda 5 down detetado 22:38:05
+
+Resumo: 5 de 5 rondas com exatamente 1 alerta 100331 por sessao, utilizador teste-pve no full_log.
+Atraso: 48.8; 55.0; 54.9; 53.6; 53.0 s. Media 53.1 s, desvio padrao amostral 2.5 s.
+
+Limites:
+- A regra 100330 (dias uteis, fora das 08:00 as 20:00) e o controlo negativo (sessao as 10:00 de um dia util sem alerta) ficam por testar, so e possivel em dia util.
+- O nome do utilizador aparece apenas no full_log, nao num campo proprio (sem decoder).
+- O filtro de hora usa a hora do servidor Wazuh (UTC); no horario de verao haveria 1 h de desvio.
+- weekday aceita um unico valor por regra, por isso sao duas regras.
+- Fora de perfil (T20 b): uma unica tentativa gera apenas o bloqueio da firewall (nivel 5) com o IP, sem nome.
+  A repeticao e coberta pelas regras 100100 e 100320 e pelo bloqueio automatico (T21).
