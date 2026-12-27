@@ -1,0 +1,35 @@
+Camada 3 (Suricata em modo IDS no OPNsense, VM 100), 2026-12-27
+
+Configuração
+Modo de captura: PCAP live mode (IDS), sem IPS. Promiscuous desligado.
+Interface monitorizada: SERVIDORES (vlan02 no sistema, VLAN 20, 10.10.20.1). Só esta.
+Rulesets ET Open ativos (descarregados às 15:11): emerging-exploit, emerging-exploit_kit, emerging-netbios, emerging-scan.
+Saídas: syslog alerts e eve syslog output ativos.
+Destino syslog "wazuh" (10.10.70.10, UDP 514) passou de filterlog para filterlog e suricata.
+Processo: /usr/local/bin/suricata -D --pcap=vlan02 -c /usr/local/etc/suricata/suricata.yaml
+
+Custo (top no OPNsense)
+Antes (15:02, sem tráfego): Mem 157M Active, 422M Wired, 3317M Free. CPU 98.4% idle.
+Depois, Suricata ligado (15:16): Mem 359M Active, 479M Wired, 2988M Free. CPU 97.9% idle. Suricata: SIZE 304M, RES 225M.
+Durante scan nmap de 89 s (15:18:25 e 15:18:56): CPU 97.9% e 98.0% idle, Mem 2987M Free.
+Diferença de memória livre: cerca de 330 MB.
+Não foi medida carga com tráfego permitido intenso. O scan foi quase todo descartado pela firewall antes da VLAN 20.
+
+Captura
+stats.log: capture.kernel_packets 565, decoder.tcp 541, app_layer.flow.smb 9. O Suricata vê e reconhece SMB.
+
+Deteção com regras ET Open
+nmap -Pn -sS -p 1-65535 do Staff (10.10.40.100) para 10.10.20.20: só a 445 aberta, 65534 filtradas, 0 alertas.
+nmap -p 445 com smb-os-discovery, smb-protocols, smb-security-mode, smb-vuln-ms17-010: só smb-protocols devolveu resultado (dialeto 3:1:1), 0 alertas.
+Hipótese não confirmada: as assinaturas ET para SMB são sobretudo de SMB1 e o servidor só fala SMB 3.1.1.
+
+Teste de visibilidade do SMB permitido
+Regra de utilizador no Suricata: alert, destino 10.10.20.20, descrição "TESTE visibilidade trafego permitido para ficheiros".
+Alerta no eve.json (15:28:05): src 10.10.40.100, dest 10.10.20.20:445, in_iface vlan02, alert.action "allowed", signature_id 4294967294.
+Chegada ao Wazuh: arquivos contêm a linha de texto e a linha EVE (15:31:28). Sem decoder, sem alerta ("No decoder matched").
+Regra Wazuh 100300 (nível 5, grupos suricata e ids), ficheiro /var/ossec/etc/rules/suricata_rules.xml, program_name suricata e padrão \[\d+:\d+:\d+\].
+wazuh-logtest: regra 100300 disparada. Alerta real em alerts.json às 15:35:11.
+Repetições: 5 scans nmap -p 445 seguidos. Alertas 100300 de 2 para 7, ou seja 5 em 5.
+
+Limites
+Só a VLAN 20 monitorizada. Modo IDS, não bloqueia. A regra de teste é só de IP, não é deteção de malware.
