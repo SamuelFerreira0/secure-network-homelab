@@ -1,0 +1,24 @@
+T19 Chave WireGuard usada a partir de dois endereços: alerta de endpoint alterado (2026-12-27)
+
+Montagem
+Peer de teste teste-pve (10.10.90.50). A mesma chave privada de teste foi copiada à mão do host Proxmox (192.168.1.10) para o portátil (192.168.1.144), que subiu uma segunda interface com ela. Chave de teste, só deste peer, nunca guardada no repositório.
+A primeira tentativa de ligar o portátil falhou: o OPNsense recebia as iniciações do portátil (capturadas com tcpdump em vtnet0) e não respondia, porque o portátil estava configurado com uma chave pública do servidor errada (erro de colagem). Com a chave certa o handshake completou em poucos segundos.
+Script wg-sessao.sh alterado: guarda o IP do endpoint de cada chave (sem a porta, que muda com o NAT) e, se a sessão continua up e o IP muda, escreve estado=endpoint_alterado com endpoint e endpoint_anterior.
+Regra Wazuh 100314 (nível 10) no ficheiro z_wireguard_endpoint.xml. O nome começa por z porque o Wazuh carrega os ficheiros por ordem alfabética e a regra filha tem de vir depois da 100310: com o nome antigo o analisador avisava "Signature ID 100310 was not found" e ignorava a regra (o teste de sintaxe terminava com exit=0 mesmo assim).
+
+Resultados (5 rondas)
+Com os dois lados sem keepalive, o endpoint muda quando o outro lado envia um pacote autenticado (ping para 10.10.90.1, que a firewall descarta mas o pacote cifrado já chegou).
+Ronda  Gatilho                                  Alerta 100314     Atraso
+1      pve fica sem keepalive às 21:35:40       21:36:00.173      cerca de 20 s ou menos (hora exata da troca desconhecida)
+2      ping do pve às 21:41:02                  21:42:00.109      58 s
+3      ping do portátil às 21:42:44             21:43:00.079      16 s
+4      ping do pve às 21:45:49                  21:46:00.124      11 s
+5      ping do portátil (hora não registada)    21:48:00.280      menos de 60 s
+Direção das trocas: 1 pve para portátil, 2 portátil para pve, 3 pve para portátil, 4 portátil para pve, 5 pve para portátil.
+O atraso depende de quando o gatilho cai em relação ao cron de minuto a minuto, por isso vai de poucos segundos a quase 60 s. A deteção chega ao Wazuh menos de 1 s depois de o script correr.
+
+Limites
+Com os dois lados a enviar keepalive a 5 s (21:32 a 21:35) o script não detetou nenhuma alteração, apesar de dois endereços estarem a usar a mesma chave. Ganha o último pacote autenticado e o script só olha de minuto a minuto. A alternância em uso simultâneo pode escapar. Só se deteta a mudança quando o endpoint fica estável noutro IP no momento da verificação.
+Um utilizador legítimo que muda de rede (por exemplo o telemóvel) também dispara, é um falso positivo previsível.
+A comparação é só pelo IP. Dois dispositivos atrás do mesmo IP público não se distinguem.
+Teste com um peer e dois endereços na mesma rede local.

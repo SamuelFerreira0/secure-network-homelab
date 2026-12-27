@@ -1,0 +1,7 @@
+<group name="wireguard,vpn,sessao,">
+  <rule id="100314" level="10">
+    <if_sid>100310</if_sid>
+    <match>estado=endpoint_alterado</match>
+    <description>VPN WireGuard: a mesma chave passou a ser usada a partir de outro endereco</description>
+  </rule>
+</group>
