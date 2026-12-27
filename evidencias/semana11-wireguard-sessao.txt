@@ -1,0 +1,21 @@
+Teste de eventos de sessão do WireGuard, 2026-12-27
+
+Estado inicial (15:40)
+wg show wg0 no OPNsense: sem peers. Número de clientes WireGuard na configuração: 0.
+Logs em /var/log/wireguard/ de 10 de novembro a 27 de dezembro: só eventos do serviço (instância wg-escritorio arrancada, "can not reconfigure without stopping it first"). Sem peers, nunca houve sessões para registar.
+
+Teste
+Peer temporário "teste-pve" (allowed ips 10.10.90.50/32) criado na instância wg-escritorio. Cliente no host Proxmox, interface wgtest, endpoint 192.168.1.199:51820, keepalive 5 s.
+15:45:28 handshake estabelecido (cliente: latest handshake 4 seconds ago, 124 B received, 564 B sent).
+ping 10.10.90.1: 3 enviados, 0 recebidos.
+
+Resultados
+Log do WireGuard no OPNsense: última linha às 15:44:30 (arranque da instância após o Apply). Nenhuma linha às 15:45:28.
+wg show wg0 às 15:46: peer com endpoint 192.168.1.10:36386, handshake há 26 s, 656 B received, 156 B sent. É estado consultado, não evento.
+Registo da firewall nos arquivos do Wazuh: uma única linha com a porta 51820, às 15:45:28 (filterlog, vtnet0, pass in, udp, 192.168.1.10:36386 para 192.168.1.199:51820, 156 bytes). Os pacotes seguintes (keepalives) não aparecem.
+Arquivos do Wazuh, "wireguard": 2 linhas, ambas do agente 006 (pve), o kernel do Proxmox a carregar o módulo. Nenhuma do OPNsense.
+Às 15:45:30 há um evento "pfSense firewall drop event" (regra Wazuh 87701) com 10.10.90.50. A linha estava cortada: a ligação ao ping falhado é uma inferência.
+Aviso: a contagem de "10.10.90.50" nos arquivos (9) inclui as linhas dos nossos próprios comandos (qemu-ga guest-exec).
+
+Conclusão provisória
+O WireGuard não gera eventos de sessão no log do OPNsense. A firewall regista o primeiro pacote UDP (IP e porta de origem) mas não a identidade do peer nem a abertura ou o fim da sessão.
