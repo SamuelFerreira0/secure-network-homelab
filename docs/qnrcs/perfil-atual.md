@@ -34,7 +34,7 @@ Evidências: os ficheiros das semanas 4 a 6 estão em `evidencias/`. Os da seman
 - Falta: Suricata (camada 3), correlação de várias fontes (camada 5). "Equipa dedicada" e "dispositivos cadastrados" do nível 3 são lacunas justificadas.
 
 ### PR.TP-4 Redes de comunicações protegidas
-- Nível atribuído: 2, com confiança média. Depende de a exigência "IDS/IPS, firewalls, proxies ou WAFs" ser alternativa. Se o Quadro exigir IDS, o nível desce para 1 a 2. A confirmar no PDF do Quadro antes de congelar.
+- Nível atribuído: 2, com confiança média. Leitura confirmada a 10 de dezembro de 2026 (Quadro, página 68). O Quadro (versão 1.0, janeiro de 2020, página 68) aceita IDS/IPS, firewalls, proxies, WAFs ou outras soluções técnicas no nível 2.
 - Evidência: diagrama com zonas (`docs/arquitetura.md`), firewall do OPNsense por zona e firewall do Proxmox por VM e contentor (`configs/proxmox/firewall/`), DMZ (`evidencias/semana4-t08-dmz.txt`), portal com lista de caminhos permitidos (`semana8-portal-nginx-caminhos.txt`, `semana8-portal-fw-entrada.txt`, `semana8-portal-fw-saida.txt`, `configs/nginx/`), HTTPS no GLPI.
 - Falta para o nível 3: registos de revisão periódica das configurações e processo de alteração com validação (documento 4).
 - Limitação a declarar: a versão do GLPI em uso tem correções de segurança entretanto publicadas, que ainda não foram aplicadas. O risco está mitigado pela lista de caminhos do portal (só o Self-Service chega ao GLPI) e pela falta de saída para a Internet na VM. A atualização fica prevista como alteração A3, depois da congelação.
@@ -78,6 +78,6 @@ Evidências: os ficheiros das semanas 4 a 6 estão em `evidencias/`. Os da seman
 
 ## 3. Pendentes antes de congelar
 
-1. Critério de PR.TP-4 no PDF do Quadro (firewalls contam como evidência de nível 2?).
+1. Critério de PR.TP-4 no PDF do Quadro (firewalls contam como evidência de nível 2?). Resolvido a 10 de dezembro de 2026: o Quadro (página 68) aceita firewalls no nível 2. Nível atribuído mantido em 2.
 2. Confirmação do Hugo das partes dele (2FA da conta dele no GLPI, chave SSH do hipervisor, `audit-accounts.sh`).
 3. Copiar `/var/log/pve-firewall.log*` para as evidências a 1 de dezembro.

@@ -32,7 +32,7 @@ Diferenças face à estimativa do professor, a defender: PR.GA-3, DE.AE-3 e PR.T
 - Nível 3: revisões das regras, monitorização dos equipamentos de rede, alterações só após validação, relatórios de testes de intrusão, testes dos controlos.
 
 ### PR.TP-4 Redes de comunicações protegidas
-- Nível 2: diagrama com segmentação por zonas, IDS/IPS, firewalls, proxies ou WAFs a filtrar dados em trânsito. A leitura "ou" está por confirmar no PDF do Quadro.
+- Nível 2: diagrama com segmentação por zonas, IDS/IPS, firewalls, proxies ou WAFs a filtrar dados em trânsito. O Quadro (versão 1.0, janeiro de 2020, página 68) aceita IDS/IPS, firewalls, proxies, WAFs ou outras soluções técnicas no nível 2.
 - Nível 3: revisão periódica das configurações dos filtros e alterações com processo de validação sistematizado, com registo da gestão de alteração.
 
 ### DE.AE-1 Modelo de referência de fluxos
