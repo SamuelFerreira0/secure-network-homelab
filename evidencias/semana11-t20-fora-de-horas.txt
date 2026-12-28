@@ -1,8 +1,8 @@
 T20 parte (a): sessao VPN fora do horario de referencia (camada 4)
-Data: 2026-12-27 (domingo), hora do servidor Wazuh = UTC = Lisboa (inverno)
+Data: 2026-12-27 (domingo), hora do servidor Wazuh (VM 223): fuso Europe/Lisbon (WET, +0000)
 
 Regra: /var/ossec/etc/rules/z_vpn_horario.xml (copia em configs/wazuh/z_vpn_horario.xml)
-  100330 nivel 10, filha de 100312, dias uteis, 8 pm - 8 am (NAO TESTADA, falta dia util)
+  100330 nivel 10, filha de 100312, dias uteis, 8 pm - 8 am (testada a 2026-12-28, segunda-feira, 00:00 a 00:20)
   100331 nivel 10, filha de 100312, fim de semana
 Horario de referencia: documento 3 (dias uteis, 08:00 as 20:00), proposta nossa a validar.
 Validacao: wazuh-analysisd -t sem avisos; manager active.
@@ -34,9 +34,31 @@ Resumo: 5 de 5 rondas com exatamente 1 alerta 100331 por sessao, utilizador test
 Atraso: 48.8; 55.0; 54.9; 53.6; 53.0 s. Media 53.1 s, desvio padrao amostral 2.5 s.
 
 Limites:
-- A regra 100330 (dias uteis, fora das 08:00 as 20:00) e o controlo negativo (sessao as 10:00 de um dia util sem alerta) ficam por testar, so e possivel em dia util.
+- O controlo negativo (sessao dentro do horario, entre as 08:00 e as 20:00 de um dia util, sem alerta) fica por testar.
 - O nome do utilizador aparece apenas no full_log, nao num campo proprio (sem decoder).
-- O filtro de hora usa a hora do servidor Wazuh (UTC); no horario de verao haveria 1 h de desvio.
+- O filtro de hora usa a hora do servidor Wazuh (fuso Europe/Lisbon, WET no inverno). Nao testamos a mudanca para a hora de verao, por isso nao afirmamos que a regra a acompanha.
 - weekday aceita um unico valor por regra, por isso sao duas regras.
 - Fora de perfil (T20 b): uma unica tentativa gera apenas o bloqueio da firewall (nivel 5) com o IP, sem nome.
   A repeticao e coberta pelas regras 100100 e 100320 e pelo bloqueio automatico (T21).
+
+T20 parte (a), regra 100330 (dias uteis, fora de horas), segunda-feira 2026-12-28, 00:00 a 00:20
+Mesmo procedimento: 3 pings do pve para 10.10.90.1 abrem a sessao; a ronda seguinte so comeca depois do evento down.
+Resultado (/root/t20b.log):
+ronda 1 inicio 00:00:47
+ronda 1 alerta=2026-12-28T00:01:00.422+0000 utilizador=teste-pve atraso=12.8s novos100330=1 novos100331=0
+ronda 1 down detetado 00:04:03
+ronda 2 inicio 00:04:07
+ronda 2 alerta=2026-12-28T00:05:00.274+0000 utilizador=teste-pve atraso=53.0s novos100330=1 novos100331=0
+ronda 2 down detetado 00:08:06
+ronda 3 inicio 00:08:09
+ronda 3 alerta=2026-12-28T00:09:00.333+0000 utilizador=teste-pve atraso=50.4s novos100330=1 novos100331=0
+ronda 3 down detetado 00:12:03
+ronda 4 inicio 00:12:07
+ronda 4 alerta=2026-12-28T00:13:00.122+0000 utilizador=teste-pve atraso=53.0s novos100330=1 novos100331=0
+ronda 4 down detetado 00:16:06
+ronda 5 inicio 00:16:09
+ronda 5 alerta=2026-12-28T00:17:00.086+0000 utilizador=teste-pve atraso=50.3s novos100330=1 novos100331=0
+ronda 5 down detetado 00:20:02
+Resumo: 5 de 5 rondas com exatamente 1 alerta 100330 e 0 alertas 100331. Em dia util dispara a regra de dias uteis e nao a de fim de semana.
+Atraso: 12.8; 53.0; 50.4; 53.0; 50.3 s. Media 43.9 s, desvio padrao amostral 17.4 s.
+O desvio nao mede o Wazuh: depende do segundo do minuto em que cai a sondagem do script (o alerta sai sempre ao segundo :00); na ronda 1 caiu por acaso a 13 s do alerta.
