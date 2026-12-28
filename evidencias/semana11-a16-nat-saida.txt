@@ -1,0 +1,22 @@
+A16: NAT de saida do OPNsense (28 dez 2026)
+
+Sintoma: depois do reinicio completo do laboratorio, as VLANs internas ficaram sem Internet.
+- t23-cli.sh: dns e glpi e smb OK, web 000 nos clientes 212, 213 e 214
+- OPNsense chega a Internet (ping 1.1.1.1 e nc 1.1.1.1:80 OK)
+- tcpdump em vtnet0: SYN a sair com origem 10.10.50.100 (privada, sem NAT) e sem resposta
+- pfctl -sn: 0 regras nat; /tmp/rules.debug: 0 linhas nat; pfctl -n -f /tmp/rules.debug sem erros
+- config.xml: <outbound><mode>automatic</mode></outbound>, sem regras manuais; backup mais antigo (14 nov) igual
+- configctl filter reload e Apply simples: sem efeito (continuou 0)
+- OPNsense 26.7.11p3
+
+Alteracao: Firewall, NAT, Source NAT: modo Hybrid; regra "A16 NAT de saida" (WAN, IPv4, origem 10.10.0.0/16, destino any, traducao para WAN address, sem Log)
+Ponto de restauro: snapshot pre-nat-saida (VM 100, crash-consistent, freeze falhou)
+
+Resultado:
+- pfctl -sn: nat on vtnet0 inet from 10.10.0.0/16 to any -> (vtnet0:0) port 1024:65535
+- t23-cli.sh: 212 web 200; 213 web 200 200; 214 dns9 1, web 200 200 (dns, glpi, smb tambem OK)
+- Depois de configctl filter reload: continua 1 regra nat; regra presente em config.xml (<snatrules>)
+
+Limites:
+- Nao sabemos porque o modo automatico deixou de gerar NAT (versao, reinicio ou outra causa); nao foi provado.
+- Nao testamos um novo reinicio do OPNsense com a regra manual.
