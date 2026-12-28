@@ -1,0 +1,34 @@
+T22 repeticao VM a VM (mesma VLAN), 28 de dezembro de 2026, 00:55 a 01:04 (hora de Lisboa).
+Origem: VM 222 (10.10.20.30). Destino: VM 221 ficheiros (10.10.20.20), mesma VLAN 20, sem passar pelo OPNsense.
+Metodo: script /root/t22b.sh no pve. Em cada ronda, 5 tentativas a porta 445 e 5 a porta 8080 com nc -z -w1, alternadas e com 5 s entre cada uma (as 5 rondas anteriores, contra 10.10.20.1, nao tinham este espacamento). Depois 30 s de espera e 10 s de pausa entre rondas.
+Medidas por ronda: linhas novas no /var/log/pve-firewall.log com o destino e a porta, variacao do contador da cadeia PVEFW-Drop (porta 445), alertas novos 100201 e 100202 no alerts.json da VM 223.
+
+Resultado (copiado do log):
+RONDA 1 inicio=00:55:41 fim=00:56:43 | log445 +5 log8080 +5 | PVEFW445 +0 | 100201 +10 primeiro=2026-12-28T00:55:43.986 | 100202 +0
+RONDA 2 inicio=00:57:30 fim=00:58:32 | log445 +5 log8080 +5 | PVEFW445 +0 | 100201 +10 primeiro=2026-12-28T00:57:33.605 | 100202 +0
+RONDA 3 inicio=00:59:18 fim=01:00:20 | log445 +5 log8080 +5 | PVEFW445 +0 | 100201 +10 primeiro=2026-12-28T00:59:21.614 | 100202 +0
+RONDA 4 inicio=01:01:07 fim=01:02:09 | log445 +5 log8080 +5 | PVEFW445 +0 | 100201 +10 primeiro=2026-12-28T01:01:09.621 | 100202 +0
+RONDA 5 inicio=01:02:55 fim=01:03:57 | log445 +5 log8080 +6 | PVEFW445 +0 | 100201 +11 primeiro=2026-12-28T01:02:58.028 | 100202 +0
+
+Resumo (desvio padrao amostral):
+linhas 445: 5,5,5,5,5 media 5,0 dp 0
+linhas 8080: 5,5,5,5,6 media 5,2 dp 0,45
+alertas 100201: 10,10,10,10,11 media 10,2 dp 0,45 (igual a soma das linhas das duas portas em todas as rondas)
+alertas 100202: 0 em todas
+contador PVEFW-Drop 445: +0 em todas
+
+Linhas de exemplo do log (campo MAC retirado):
+222 6 tap222i0-OUT 28/Dec/2026:01:03:44 +0000 DROP: IN=fwbr222i0 OUT=fwbr222i0 PHYSIN=tap222i0 PHYSOUT=fwln222i0 SRC=10.10.20.30 DST=10.10.20.20 PROTO=TCP DPT=445 SYN
+222 6 tap222i0-OUT 28/Dec/2026:01:03:50 +0000 DROP: IN=fwbr222i0 OUT=fwbr222i0 PHYSIN=tap222i0 PHYSOUT=fwln222i0 SRC=10.10.20.30 DST=10.10.20.20 PROTO=TCP DPT=8080 SYN
+
+Regras no Wazuh (/var/ossec/etc/rules/pve-firewall_rules.xml):
+100201 nivel 5, filha de 100200, campo pve_verdict igual a DROP ou REJECT.
+100202 nivel 5, decoded_as pve-firewall-group, descricao "SMB/NetBIOS descartado".
+
+Limites:
+- Um so par (VM 222 para VM 221), uma so VLAN, tentativas espacadas 5 s (diferente das 5 rondas anteriores).
+- O contador PVEFW-Drop nao se mexeu apesar dos descartes do 445. Nao investigamos qual a cadeia que descartou.
+- Na ronda 5 houve uma linha a mais no 8080 e um alerta a mais. A causa nao foi apurada.
+- A 100202 nao disparou em nenhuma ronda. Nao sabemos se dispara em alguma situacao.
+- A regra 100100 nao disparou hoje no alerts.json (que roda a meia-noite), o que nao diz nada sobre dias anteriores.
+- Medimos so o primeiro alerta de cada ronda, nao o atraso de cada um.
