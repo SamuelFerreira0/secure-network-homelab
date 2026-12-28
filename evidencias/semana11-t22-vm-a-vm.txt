@@ -29,6 +29,6 @@ Limites:
 - Um so par (VM 222 para VM 221), uma so VLAN, tentativas espacadas 5 s (diferente das 5 rondas anteriores).
 - O contador PVEFW-Drop nao se mexeu apesar dos descartes do 445. Nao investigamos qual a cadeia que descartou.
 - Na ronda 5 houve uma linha a mais no 8080 e um alerta a mais. A causa nao foi apurada.
-- A 100202 nao disparou em nenhuma ronda. Nao sabemos se dispara em alguma situacao.
+- A 100202 nao disparou nestas rondas, mas disparou nas rondas contra 10.10.20.1 (semana11-t22-repeticao.txt e execucao de 10 de dezembro). Contra 10.10.20.1 a porta 445 gerou 100202; VM a VM gerou 100201. Nao apuramos porque.
 - A regra 100100 nao disparou hoje no alerts.json (que roda a meia-noite), o que nao diz nada sobre dias anteriores.
 - Medimos so o primeiro alerta de cada ronda, nao o atraso de cada um.
