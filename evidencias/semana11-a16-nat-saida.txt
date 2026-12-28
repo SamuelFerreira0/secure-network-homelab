@@ -20,3 +20,7 @@ Resultado:
 Limites:
 - Nao sabemos porque o modo automatico deixou de gerar NAT (versao, reinicio ou outra causa); nao foi provado.
 - Nao testamos um novo reinicio do OPNsense com a regra manual.
+
+Arranque automatico depois de um reinicio completo (28 dez 2026)
+- grep -l "^onboot: 1" /etc/pve/qemu-server/*.conf /etc/pve/lxc/*.conf: 100.conf, 211.conf, lxc/230.conf
+- As restantes VMs (212, 213, 214, 221, 222, 223) nao arrancam sozinhas e foram iniciadas a mao: 100, espera de cerca de 90 s, 223, depois 221, 222, 212, 213, 214
