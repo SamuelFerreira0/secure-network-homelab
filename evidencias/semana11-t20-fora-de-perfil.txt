@@ -2,7 +2,7 @@ T20 parte (b): acesso isolado fora do perfil a partir da VPN
 Data: 2026-12-28 (segunda-feira), 00:29 a 00:40, hora do servidor Wazuh (Europe/Lisbon, WET, +0000)
 
 Procedimento: do pve, com o par teste-pve (10.10.90.50), uma unica tentativa de ligacao TCP a 10.10.20.20:22
-(porta fora do perfil), 5 rondas com 45 s entre o inicio de cada uma (abaixo do limiar de 15 bloqueios em 30 s da regra 100100).
+(porta fora do perfil), 5 rondas com cerca de 128 s entre inicios (o script previa 45 s, mas cada ronda demora cerca de 127 s por causa da espera de ate 90 s por um alerta e de 15 s a seguir), muito abaixo do limiar de 15 bloqueios em 30 s da regra 100100.
 Em cada ronda contam-se os alertas novos com "srcip":"10.10.90.50" em alerts.json, 105 s depois.
 
 Resultado (/root/t20c.log):
