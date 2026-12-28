@@ -1,0 +1,21 @@
+T20 controlo negativo, sessao VPN dentro do horario, 28 de dezembro de 2026 (segunda-feira), 14:31 a 14:51 (hora de Lisboa).
+Objetivo: confirmar que uma sessao VPN entre as 08:00 e as 20:00 de um dia util nao gera os alertas 100330 nem 100331, e que a deteccao da sessao (100312) funciona.
+Metodo: script /root/t20d.sh no pve. Interface wgtest (10.10.90.50, par teste-pve, persistent-keepalive 0), recriada depois do arranque do laboratorio nessa manha. Em cada ronda: esperar estado down no OPNsense, 3 pings a 10.10.90.1, esperar ate 150 s pelo alerta 100312, mais 20 s de margem, contar alertas novos 100312, 100330 e 100331 no alerts.json da VM 223, esperar a deteccao do down (100313).
+O script so corre entre as 08:00 e as 19:55 de um dia util.
+
+Resultado (copiado do log):
+ronda 1 inicio 14:31:25 alerta100312=2026-12-28T14:32:00.077+0000 utilizador=teste-pve atraso=34.5s novos100312=1 novos100330=0 novos100331=0
+ronda 2 inicio 14:35:09 alerta100312=2026-12-28T14:36:00.290+0000 utilizador=teste-pve atraso=51.2s novos100312=1 novos100330=0 novos100331=0
+ronda 3 inicio 14:39:10 alerta100312=2026-12-28T14:40:00.275+0000 utilizador=teste-pve atraso=49.3s novos100312=1 novos100330=0 novos100331=0
+ronda 4 inicio 14:43:12 alerta100312=2026-12-28T14:44:00.236+0000 utilizador=teste-pve atraso=47.4s novos100312=1 novos100330=0 novos100331=0
+ronda 5 inicio 14:47:08 alerta100312=2026-12-28T14:48:00.275+0000 utilizador=teste-pve atraso=51.6s novos100312=1 novos100330=0 novos100331=0
+down detetado nas 5 rondas (14:35:02, 14:39:04, 14:43:06, 14:47:02, 14:51:04).
+
+Resumo: 5 de 5 rondas com um alerta 100312 e zero alertas 100330 e 100331.
+Atraso ate ao alerta: media 46,8 s, desvio padrao amostral 7,1 s (depende do segundo do minuto em que cai a sondagem do script, o alerta sai sempre ao segundo :00).
+
+Limites:
+- Uma so segunda-feira, entre as 14:31 e as 14:51. Nao testamos os limites das 08:00 e das 20:00, nem a mudanca para a hora de verao.
+- Um so par de teste e uma so instancia WireGuard.
+- Nao testamos sessoes em fim de semana (a regra 100331 dispara sempre ao fim de semana, por isso nao ha controlo negativo possivel para ela).
+- Entre o teste das regras fora de horas e este, o laboratorio foi desligado e voltou a ser ligado; a interface wgtest foi recriada.
