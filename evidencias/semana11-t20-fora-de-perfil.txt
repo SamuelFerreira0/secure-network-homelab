@@ -1,0 +1,43 @@
+T20 parte (b): acesso isolado fora do perfil a partir da VPN
+Data: 2026-12-28 (segunda-feira), 00:29 a 00:40, hora do servidor Wazuh (Europe/Lisbon, WET, +0000)
+
+Procedimento: do pve, com o par teste-pve (10.10.90.50), uma unica tentativa de ligacao TCP a 10.10.20.20:22
+(porta fora do perfil), 5 rondas com 45 s entre o inicio de cada uma (abaixo do limiar de 15 bloqueios em 30 s da regra 100100).
+Em cada ronda contam-se os alertas novos com "srcip":"10.10.90.50" em alerts.json, 105 s depois.
+
+Resultado (/root/t20c.log):
+ronda 1 inicio 00:29:31
+ronda 1 fim 00:31:38 novos=0 alertas_com_nome=0 regras: nenhuma
+ronda 2 inicio 00:31:39
+ronda 2 fim 00:33:46 novos=0 alertas_com_nome=0 regras: nenhuma
+ronda 3 inicio 00:33:48
+ronda 3 fim 00:35:55 novos=0 alertas_com_nome=0 regras: nenhuma
+ronda 4 inicio 00:35:56
+ronda 4 fim 00:38:03 novos=0 alertas_com_nome=0 regras: nenhuma
+ronda 5 inicio 00:38:04
+ronda 5 fim 00:40:11 novos=0 alertas_com_nome=0 regras: nenhuma
+
+Eventos da firewall recebidos pelo Wazuh (archives.json, filterlog com origem 10.10.90.50), uma por tentativa:
+2026-12-28T00:29:31.978
+2026-12-28T00:31:40.180
+2026-12-28T00:33:48.181
+2026-12-28T00:35:57.239
+2026-12-28T00:38:05.376
+(as linhas anteriores, das 00:00 as 00:16, tres por ronda a 1 s de intervalo, sao os 3 pings do teste T20 a)
+Cada evento foi reconhecido pela regra 87701 (nivel 5, "pfSense firewall drop event", grupo firewall_block); firedtimes 977 as 00:33:48, 1044 as 00:35:57, 1107 as 00:38:05 (contador desde o ultimo reinicio do manager, inclui outros testes).
+
+Causa: definicao da regra 87701 no Wazuh, ficheiro /var/ossec/ruleset/rules/0540-pfsense_rules.xml, linha 19 e seguintes:
+  <rule id="87701" level="5">
+    <if_sid>87700</if_sid>
+    <action>block</action>
+    <options>no_log</options>
+A opcao no_log faz com que a regra seja avaliada mas nunca escrita em alerts.json.
+
+Conclusao: uma tentativa isolada fora do perfil chega ao Wazuh (archives.json) e e reconhecida pela 87701, mas nao gera alerta nem nome de utilizador.
+So o conjunto de 15 bloqueios da mesma origem em 30 s (regra 100100, e 100320 por cima) gera alerta com identidade (ver T21).
+Consequencia: um acesso isolado ou um varrimento lento, abaixo de 15 bloqueios em 30 s, nao gera alerta.
+
+Nao corrigido: sobrepor a 87701, ou acrescentar uma regra filha, pode retirar eventos da contagem da 100100 (if_matched_sid) e teria de ser provado repetindo o T21.
+O volume de alertas que uma sobreposicao geraria nao esta medido. A correcao fica como trabalho futuro.
+
+Limites: um so par, uma so porta (22), um so destino (10.10.20.20), 5 tentativas.
