@@ -1,0 +1,31 @@
+Repeticao do teste de corte de saida, 30 de dezembro de 2026
+Cada linha: tentativa de ligacao TCP com timeout de 4 s a partir da VM indicada. ABERTO = ligou, BLOQUEADO = nao ligou em 4 s (nao distingue firewall de porta sem resposta).
+
+== VM 221 ==
+deb.debian.org:80 ABERTO
+security.debian.org:80 ABERTO
+packages.wazuh.com:443 ABERTO
+example.com:443 BLOQUEADO
+1.1.1.1:443 BLOQUEADO
+8.8.8.8:80 BLOQUEADO
+
+== VM 222 ==
+deb.debian.org:80 ABERTO
+security.debian.org:80 ABERTO
+packages.wazuh.com:443 ABERTO
+example.com:443 BLOQUEADO
+1.1.1.1:443 BLOQUEADO
+8.8.8.8:80 BLOQUEADO
+
+== VM 223 ==
+deb.debian.org:80 ABERTO
+security.debian.org:80 ABERTO
+packages.wazuh.com:443 ABERTO
+example.com:443 ABERTO
+1.1.1.1:443 ABERTO
+8.8.8.8:80 BLOQUEADO
+
+== Regras do OPNsense na interface da Monitorizacao (vlan07), regras com HTTP e HTTPS ==
+pass in log quick on vlan07 inet proto tcp from (vlan07:network) to ! <RFC1918> port = http flags S/SA keep state label "8e23445c-1e9f-4eb8-b83e-9a3a3fe1da8e"
+pass in log quick on vlan07 inet proto tcp from (vlan07:network) to ! <RFC1918> port = https flags S/SA keep state label "8e23445c-1e9f-4eb8-b83e-9a3a3fe1da8e"
+pass in log quick on vlan07 inet proto tcp from <H_WAZUH> to (vlan07) port = https flags S/SA keep state label "e435d694-f356-4cc7-8f0f-1a4133d220d7"
