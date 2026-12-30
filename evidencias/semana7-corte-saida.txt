@@ -1,0 +1,32 @@
+== ficheiros 2026-11-20 22:08:44 ==
+-- esperado ABERTO
+deb.debian.org:80 ABERTO
+security.debian.org:80 ABERTO
+packages.wazuh.com:443 ABERTO
+10.10.70.10:1514 ABERTO
+-- esperado BLOQUEADO
+example.com:443 BLOQUEADO
+1.1.1.1:443 BLOQUEADO
+8.8.8.8:80 BLOQUEADO
+-- apt update
+Hit:5 https://packages.wazuh.com/4.x/apt stable InRelease
+Get:6 http://security.debian.org/debian-security trixie-security/main amd64 Packages [308 kB]
+Get:7 http://security.debian.org/debian-security trixie-security/main Translation-en [186 kB]
+Fetched 854 kB in 0s (3,892 kB/s)
+Reading package lists...
+== glpi 2026-11-20 22:08:49 ==
+-- esperado ABERTO
+deb.debian.org:80 ABERTO
+security.debian.org:80 ABERTO
+packages.wazuh.com:443 ABERTO
+10.10.70.10:1514 ABERTO
+-- esperado BLOQUEADO
+example.com:443 BLOQUEADO
+1.1.1.1:443 BLOQUEADO
+8.8.8.8:80 BLOQUEADO
+-- apt update
+Get:3 http://security.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Hit:4 https://packages.wazuh.com/4.x/apt stable InRelease
+Get:5 http://security.debian.org/debian-security trixie-security/main Sources [269 kB]
+Fetched 313 kB in 0s (1,802 kB/s)
+Reading package lists...
