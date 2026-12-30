@@ -1,0 +1,331 @@
+T02 e T03, isolamento entre zonas, 30 de dezembro de 2026
+Origens: cliente-financeiro (VM 212, 10.10.30.100) e cliente-staff (VM 213, 10.10.40.100).
+T02: TCP 22 e 443 para admin-gestao (10.10.10.10) e para o OPNsense (10.10.30.1 e 10.10.40.1). T03: ping e TCP 445 entre 212 e 213, nos dois sentidos.
+Cada tentativa e uma ligacao TCP com timeout de 3 s (0 = ligou, 1 = recusado, 124 = sem resposta), com 11 s entre tentativas para ficar abaixo do limiar da regra 100100. Ping: 1 = sem resposta.
+Controlos: 212 e 213 para a ficheiros 445 e para o portal 443; admin-gestao para a ficheiros 22.
+
+== Firewall do Proxmox das VMs 212 e 213 (opcoes e regras de saida) ==
+-- VM 212
+enable: 1
+policy_out: DROP
+OUT ACCEPT -p udp -dport 53 -dest 10.10.30.1
+OUT ACCEPT -p tcp -dport 53 -dest 10.10.30.1
+OUT ACCEPT -p udp -dport 123 -dest 10.10.30.1
+OUT ACCEPT -p tcp -dport 445 -dest 10.10.20.20
+OUT ACCEPT -p tcp -dport 443 -dest 10.10.20.30
+OUT ACCEPT -p tcp -dport 1514 -dest 10.10.70.10
+OUT ACCEPT -p tcp -dport 443
+GROUP log-smb
+-- VM 213
+enable: 1
+policy_out: DROP
+OUT ACCEPT -p udp -dport 53 -dest 10.10.40.1
+OUT ACCEPT -p tcp -dport 53 -dest 10.10.40.1
+OUT ACCEPT -p udp -dport 123 -dest 10.10.40.1
+OUT ACCEPT -p tcp -dport 445 -dest 10.10.20.20
+OUT ACCEPT -p tcp -dport 443 -dest 10.10.20.30
+OUT ACCEPT -p tcp -dport 1514 -dest 10.10.70.10
+OUT ACCEPT -p tcp -dport 80
+OUT ACCEPT -p tcp -dport 443
+GROUP log-smb
+
+== Variante A: firewall das VMs ligada, 5 runs, 13:34 a 13:50 ==
+inicio 13:34:08
+fim 13:50:01
+# run 1 13:34:08
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 2 13:37:17
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 3 13:40:27
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 4 13:43:38
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 5 13:46:49
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+-- Bloqueios TCP no registo local do OPNsense (so o 443 chega ao OPNsense)
+  15 vlan03 10.10.30.100 10.10.10.10 443
+  15 vlan03 10.10.30.100 10.10.30.1 443
+  15 vlan04 10.10.40.100 10.10.10.10 443
+  15 vlan04 10.10.40.100 10.10.40.1 443
+-- Bloqueios ICMP no registo local do OPNsense
+-- Eventos da firewall do Proxmox recebidos no Wazuh
+janela 2026-12-30T13:3 origem 10.10.30.100
+pve 10.10.10.10 22 linhas 6 pacotes_distintos 6
+pve 10.10.30.1 22 linhas 6 pacotes_distintos 6
+pve 10.10.40.100 445 linhas 6 pacotes_distintos 6
+janela 2026-12-30T13:4 origem 10.10.30.100
+pve 10.10.10.10 22 linhas 9 pacotes_distintos 9
+pve 10.10.30.1 22 linhas 9 pacotes_distintos 9
+pve 10.10.40.100 445 linhas 9 pacotes_distintos 9
+janela 2026-12-30T13:3 origem 10.10.40.100
+pve 10.10.10.10 22 linhas 6 pacotes_distintos 6
+pve 10.10.30.100 445 linhas 3 pacotes_distintos 3
+pve 10.10.40.1 22 linhas 6 pacotes_distintos 6
+janela 2026-12-30T13:4 origem 10.10.40.100
+pve 10.10.10.10 22 linhas 9 pacotes_distintos 9
+pve 10.10.30.100 445 linhas 12 pacotes_distintos 12
+pve 10.10.40.1 22 linhas 9 pacotes_distintos 9
+
+== Variante B: firewall das VMs desligada, 5 runs, 13:55 a 14:11 ==
+desligada 13:54:39
+inicio 13:54:59
+fim 14:10:52
+reposta 14:10:54
+# run 1 13:54:59
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 2 13:58:10
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 3 14:01:20
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 4 14:04:32
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+# run 5 14:07:43
+212 -> 10.10.10.10:22 tcp = 124
+212 -> 10.10.10.10:443 tcp = 124
+212 -> 10.10.30.1:22 tcp = 124
+212 -> 10.10.30.1:443 tcp = 124
+213 -> 10.10.10.10:22 tcp = 124
+213 -> 10.10.10.10:443 tcp = 124
+213 -> 10.10.40.1:22 tcp = 124
+213 -> 10.10.40.1:443 tcp = 124
+212 -> 10.10.40.100 ping = 1
+212 -> 10.10.40.100:445 tcp = 124
+213 -> 10.10.30.100 ping = 1
+213 -> 10.10.30.100:445 tcp = 124
+# controlos
+212 -> 10.10.20.20:445 tcp = 0
+212 -> 10.10.20.30:443 tcp = 0
+213 -> 10.10.20.20:445 tcp = 0
+213 -> 10.10.20.30:443 tcp = 0
+211 -> 10.10.20.20:22 tcp = 0
+-- Bloqueios TCP no registo local do OPNsense
+  15 vlan03 10.10.30.100 10.10.10.10 22
+  15 vlan03 10.10.30.100 10.10.10.10 443
+  15 vlan03 10.10.30.100 10.10.30.1 22
+  15 vlan03 10.10.30.100 10.10.30.1 443
+  15 vlan03 10.10.30.100 10.10.40.100 445
+  15 vlan04 10.10.40.100 10.10.10.10 22
+  15 vlan04 10.10.40.100 10.10.10.10 443
+  15 vlan04 10.10.40.100 10.10.30.100 445
+  15 vlan04 10.10.40.100 10.10.40.1 22
+  15 vlan04 10.10.40.100 10.10.40.1 443
+-- Bloqueios ICMP no registo local do OPNsense
+   5 vlan03 10.10.30.100 10.10.40.100
+   5 vlan04 10.10.40.100 10.10.30.100
+-- Eventos do filterlog do OPNsense recebidos no Wazuh
+janela 2026-12-30T13:5 origem 10.10.30.100
+block 10.10.10.10 22 linhas 6 pacotes_distintos 6
+block 10.10.10.10 443 linhas 6 pacotes_distintos 6
+block 10.10.30.1 22 linhas 6 pacotes_distintos 6
+block 10.10.30.1 443 linhas 6 pacotes_distintos 6
+block 10.10.40.100 445 linhas 3 pacotes_distintos 3
+pass 10.10.20.20 445 linhas 2 pacotes_distintos 1
+pass 10.10.20.30 443 linhas 2 pacotes_distintos 1
+janela 2026-12-30T14:0 origem 10.10.30.100
+block 10.10.10.10 22 linhas 9 pacotes_distintos 9
+block 10.10.10.10 443 linhas 9 pacotes_distintos 9
+block 10.10.30.1 22 linhas 9 pacotes_distintos 9
+block 10.10.30.1 443 linhas 9 pacotes_distintos 9
+block 10.10.40.100 445 linhas 9 pacotes_distintos 9
+pass 10.10.20.20 445 linhas 6 pacotes_distintos 3
+pass 10.10.20.30 443 linhas 6 pacotes_distintos 3
+janela 2026-12-30T14:1 origem 10.10.30.100
+block 10.10.40.100 445 linhas 3 pacotes_distintos 3
+pass 10.10.20.20 445 linhas 2 pacotes_distintos 1
+pass 10.10.20.30 443 linhas 2 pacotes_distintos 1
+pass 10.10.30.1 123 linhas 1 pacotes_distintos 1
+pass 10.10.30.1 67 linhas 1 pacotes_distintos 1
+janela 2026-12-30T13:5 origem 10.10.40.100
+block 10.10.10.10 22 linhas 6 pacotes_distintos 6
+block 10.10.10.10 443 linhas 6 pacotes_distintos 6
+block 10.10.30.100 445 linhas 3 pacotes_distintos 3
+block 10.10.40.1 22 linhas 6 pacotes_distintos 6
+block 10.10.40.1 443 linhas 4 pacotes_distintos 4
+pass 10.10.20.20 445 linhas 2 pacotes_distintos 1
+pass 10.10.20.30 443 linhas 2 pacotes_distintos 1
+janela 2026-12-30T14:0 origem 10.10.40.100
+block 10.10.10.10 22 linhas 9 pacotes_distintos 9
+block 10.10.10.10 443 linhas 9 pacotes_distintos 9
+block 10.10.30.100 445 linhas 9 pacotes_distintos 9
+block 10.10.40.1 22 linhas 9 pacotes_distintos 9
+block 10.10.40.1 443 linhas 11 pacotes_distintos 11
+pass 10.10.20.20 445 linhas 6 pacotes_distintos 3
+pass 10.10.20.30 443 linhas 6 pacotes_distintos 3
+janela 2026-12-30T14:1 origem 10.10.40.100
+block 10.10.30.100 445 linhas 3 pacotes_distintos 3
+pass 10.10.20.20 445 linhas 2 pacotes_distintos 1
+pass 10.10.20.30 443 linhas 2 pacotes_distintos 1
+pass 10.10.40.1 123 linhas 1 pacotes_distintos 1
+pass 10.10.40.1 67 linhas 1 pacotes_distintos 1
+-- Eventos da firewall do Proxmox no Wazuh durante a variante B (esperado: nenhum)
+origem 10.10.30.100
+janela 2026-12-30T13:5
+janela 2026-12-30T14:0
+janela 2026-12-30T14:1
+origem 10.10.40.100
+janela 2026-12-30T13:5
+janela 2026-12-30T14:0
+janela 2026-12-30T14:1
+
+== Resposta automatica ==
+-- Alertas da regra 100100 hoje (datas)
+"timestamp":"2026-12-30T12:50:58.403+0000"
+"timestamp":"2026-12-30T12:51:59.425+0000"
+"timestamp":"2026-12-30T12:53:00.418+0000"
+"timestamp":"2026-12-30T12:54:00.423+0000"
+"timestamp":"2026-12-30T12:55:01.422+0000"
+-- Alias H_BLOQUEADOS depois dos testes
+   192.0.2.1
