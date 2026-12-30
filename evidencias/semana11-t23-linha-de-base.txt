@@ -1,0 +1,176 @@
+T23: linha de base de trafego normal, de 28 para 29 de dezembro de 2026
+Filtro da analise (UTC): 2026-12-28T22:01:27 a 2026-12-29T22:00:21 (ultimo ciclo do driver: 21:59:21)
+
+== Driver: ciclos por VM e linhas fora do padrao ==
+vm 212 ciclos 283 intervalo min/med/max (min): 4.1 5.1 6.1
+vm 213 ciclos 283 intervalo min/med/max (min): 4.1 5.1 6.1
+vm 214 ciclos 283 intervalo min/med/max (min): 4.1 5.1 6.1
+linhas fora do padrao: 0
+
+== Analise do Wazuh ==
+JANELA 2026-12-28T22:01:27 a 2026-12-29T22:00:21 (UTC)
+
+ALERTAS TOTAL 1597
+
+POR NIVEL [(3, 47), (5, 982), (7, 490), (10, 78)]
+
+POR REGRA (n, regra, nivel, descricao, agentes)
+477 554 5 File added to the system. {'ficheiros': 473, 'pve': 4}
+473 553 7 File deleted. {'ficheiros': 473}
+129 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 193.136 {'pve': 129}
+82 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 162.159 {'pve': 82}
+78 87702 10 Multiple pfSense firewall blocks events from same source. {'wazuh': 78}
+75 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 194.117 {'pve': 75}
+38 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 91.209. {'pve': 38}
+36 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 143.20. {'pve': 36}
+34 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 81.193. {'pve': 34}
+34 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 94.62.1 {'pve': 34}
+33 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 185.11. {'pve': 33}
+31 100201 5 Proxmox firewall bloqueou trafego: vmid 214, 10.10.50.100 para 188.241 {'pve': 31}
+29 87203 3 Proxmox VE authentication succeeded. {'pve': 29}
+17 550 7 Integrity checksum changed. {'pve': 17}
+13 100201 5 Proxmox firewall bloqueou trafego: vmid 211, 10.10.10.10 para 64.233.1 {'pve': 13}
+8 5501 3 PAM: Login session opened. {'admin-gestao': 6, 'pve': 2}
+5 5502 3 PAM: Login session closed. {'pve': 3, 'admin-gestao': 2}
+3 52002 3 Apparmor DENIED {'pve': 3}
+2 591 3 Log file rotated. {'glpi': 1, 'pve': 1}
+
+AMOSTRA (primeiro evento de cada regra)
+554 | File '/srv/samba/financeiro/t23-1798495288.txt' added Mode: realtime 
+553 | File '/srv/samba/financeiro/t23-1798495288.txt' deleted Mode: realtime 
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:03:07 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:03:37 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+87702 | Dec 28 22:30:54 OPNsense.escritorio.test filterlog[87443]: 13,,,02f4bab031b57d1e30553ce08e0ec131,vtnet0,match,block,in,4,0x0,,255,48528,0,DF,17,udp,653,192.168.
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:04:29 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:03:17 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:03:58 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:04:18 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:14:23 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:14:13 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+100201 | 214 6 tap214i0-OUT 28/Dec/2026:22:03:48 +0000 policy DROP: IN=fwbr214i0 OUT=fwbr214i0 PHYSIN=tap214i0 PHYSOUT=fwln214i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:0a:19:cf:
+87203 | Dec 28 22:03:20 pve pvedaemon[1204]: <root@pam> successful auth for user 'root@pam'
+550 | File '/etc/resolv.conf' modified Mode: scheduled Changed attributes: inode,mtime Old modification time was: '1798467797', now it is '1798484979' Old inode was: 
+100201 | 211 6 tap211i0-OUT 29/Dec/2026:15:48:54 +0000 policy DROP: IN=fwbr211i0 OUT=fwbr211i0 PHYSIN=tap211i0 PHYSOUT=fwln211i0 MAC=bc:24:11:9c:b0:e3:bc:24:11:cf:d1:9d:
+5501 | Dec 28 22:07:26 admin-gestao lightdm[4794]: pam_unix(lightdm-greeter:session): session opened for user lightdm(uid=105) by (uid=0)
+5502 | Dec 29 01:40:55 pve login[88597]: pam_unix(login:session): session closed for user root
+52002 | Dec 29 00:00:42 pve kernel: audit: type=1400 audit(1798502442.946:145): apparmor="DENIED" operation="mount" class="mount" info="failed flags match" error=-13 pr
+591 | ossec: File rotated (inode changed): '/var/log/apache2/error.log'.
+
+ALERTAS POR HORA
+2026-12-28T22 81
+2026-12-28T23 71
+2026-12-29T00 68
+2026-12-29T01 58
+2026-12-29T02 82
+2026-12-29T03 62
+2026-12-29T04 54
+2026-12-29T05 60
+2026-12-29T06 54
+2026-12-29T07 60
+2026-12-29T08 64
+2026-12-29T09 54
+2026-12-29T10 63
+2026-12-29T11 66
+2026-12-29T12 52
+2026-12-29T13 67
+2026-12-29T14 76
+2026-12-29T15 82
+2026-12-29T16 75
+2026-12-29T17 75
+2026-12-29T18 66
+2026-12-29T19 74
+2026-12-29T20 72
+2026-12-29T21 60
+2026-12-29T22 1
+
+ARCHIVES TOTAL 99260
+por agente {'wazuh': 65496, 'pve': 8309, 'admin-gestao': 7177, 'cliente-staff': 5006, 'cliente-financeiro': 5000, 'ficheiros': 4317, 'glpi': 3955}
+por decoder {'pf': 60315, 'ossec': 20639, 'syscollector': 11664, '-': 3932, 'pve-firewall': 505, 'syscheck_new_entry': 477, 'pam': 475, 'syscheck_deleted': 473, 'systemd': 461, 'pvedaemon': 73, 'postfix': 63, 'pveproxy': 53}
+filterlog por acao {'pass': 22519, 'block': 31791}
+filterlog pass, top (proto,porta destino) [(('udp', '53'), 14036), (('tcp', '443'), 3524), (('tcp', '445'), 2264), (('udp', '123'), 1387), (('tcp', '80'), 1136), (('udp', '67'), 172)]
+SMB 445 permitido (pass tcp 445), total 2264
+1132 10.10.30.100 -> 10.10.20.20
+1132 10.10.40.100 -> 10.10.20.20
+
+FICHEIROS
+/var/ossec/logs/alerts/2026/Dec/ossec-alerts-28.json.gz linhas 459 na janela 152
+/var/ossec/logs/alerts/2026/Dec/ossec-alerts-29.json linhas 1503 na janela 1445
+/var/ossec/logs/archives/2026/Dec/ossec-archive-28.json.gz linhas 54987 na janela 9131
+/var/ossec/logs/archives/2026/Dec/ossec-archive-29.json linhas 96896 na janela 90129
+linhas JSON invalidas 0 | timestamps sem +0000 0
+
+== Detalhe ==
+100201 por (vmid,proto,porta destino): n, destinos distintos
+492 ('214', 'UDP', '123') 13
+13 ('211', 'UDP', '443') 1
+100201 vmid 214 por hora [('12-28T22', 36), ('12-28T23', 24), ('12-29T00', 24), ('12-29T01', 12), ('12-29T02', 24), ('12-29T03', 21), ('12-29T04', 15), ('12-29T05', 24), ('12-29T06', 16), ('12-29T07', 20), ('12-29T08', 24), ('12-29T09', 12), ('12-29T10', 24), ('12-29T11', 24), ('12-29T12', 12), ('12-29T13', 24), ('12-29T14', 24), ('12-29T15', 12), ('12-29T16', 24), ('12-29T17', 24), ('12-29T18', 12), ('12-29T19', 24), ('12-29T20', 24), ('12-29T21', 12)]
+100201 vmid 211 por hora [('12-29T15', 13)]
+
+87702 por (interface,proto,origem,destino,porta destino)
+72 ('vtnet0', 'udp', '192.168.1.148', '224.0.0.251', '5353')
+2 ('vtnet0', 'udp', '192.168.1.150', '192.168.1.255', '57621')
+2 ('vtnet0', 'udp', '192.168.1.144', '224.0.0.251', '5353')
+1 ('vtnet0', 'udp', '192.168.1.150', '224.0.0.252', '5355')
+
+FIM 550 por ficheiro [('/etc/pve/.rrd', 2), ('/etc/pve/.version', 2), ('/etc/pve/.clusterlog', 2), ('/etc/pve/nodes/pve/lrm_status', 2), ('/etc/apt/apt.conf.d/76pveproxy', 2), ('/etc/resolv.conf', 1), ('/etc/lvm/backup/pve', 1), ('/etc/pve/.vmlist', 1), ('/etc/pve/priv/authkey.key', 1), ('/etc/pve/authkey.pub', 1)]
+
+FIM 553 por diretoria [('/srv/samba/staff', 243), ('/srv/samba/financeiro', 230)]
+
+FIM 554 por diretoria [('/srv/samba/staff', 243), ('/srv/samba/financeiro', 230), ('/etc/lvm/archive', 4)]
+
+OUTROS (regra, data hora, agente)
+87203 12-28T22:03:20 pve
+5501 12-28T22:07:27 admin-gestao
+5501 12-28T22:07:27 admin-gestao
+5501 12-28T22:07:29 admin-gestao
+87203 12-28T22:18:21 pve
+87203 12-28T22:33:21 pve
+87203 12-28T22:48:21 pve
+87203 12-28T23:03:21 pve
+87203 12-28T23:18:21 pve
+87203 12-28T23:33:21 pve
+87203 12-28T23:48:21 pve
+52002 12-29T00:00:43 pve
+87203 12-29T00:03:21 pve
+591 12-29T00:14:58 glpi
+87203 12-29T00:18:21 pve
+591 12-29T00:19:45 pve
+87203 12-29T00:33:21 pve
+87203 12-29T00:48:21 pve
+87203 12-29T01:03:21 pve
+87203 12-29T01:18:21 pve
+87203 12-29T01:33:21 pve
+5502 12-29T01:40:55 pve
+52002 12-29T07:42:44 pve
+52002 12-29T14:39:46 pve
+87203 12-29T15:15:15 pve
+87203 12-29T15:15:33 pve
+87203 12-29T15:15:43 pve
+87203 12-29T15:15:51 pve
+87203 12-29T15:16:19 pve
+87203 12-29T15:16:25 pve
+5501 12-29T15:16:31 pve
+87203 12-29T15:16:31 pve
+87203 12-29T15:31:15 pve
+87203 12-29T15:46:15 pve
+5502 12-29T15:48:43 pve
+5501 12-29T15:48:49 pve
+87203 12-29T15:48:49 pve
+5502 12-29T15:48:55 admin-gestao
+5502 12-29T15:48:55 admin-gestao
+87203 12-29T16:01:15 pve
+5501 12-29T16:03:11 admin-gestao
+5501 12-29T16:03:11 admin-gestao
+5501 12-29T16:03:11 admin-gestao
+87203 12-29T16:16:15 pve
+87203 12-29T16:46:15 pve
+87203 12-29T17:01:15 pve
+5502 12-29T17:04:17 pve
+
+filterlog por (interface,acao) [(('vtnet0', 'block'), 31791), (('vtnet0', 'pass'), 7721), (('vlan02', 'pass'), 7445), (('vlan04', 'pass'), 2632), (('vlan03', 'pass'), 2066), (('vlan05', 'pass'), 1623), (('vlan01', 'pass'), 898), (('vlan07', 'pass'), 134)]
+block top (interface,proto,porta destino) [(('vtnet0', 'udp', '9431'), 17258), (('vtnet0', 'udp', '5353'), 12148), (('vtnet0', 'udp', '57621'), 987), (('vtnet0', 'udp', '68'), 69), (('vtnet0', 'udp', '5355'), 66), (('vtnet0', 'udp', '138'), 56), (('vtnet0', 'udp', '67'), 32), (('vtnet0', 'udp', '27036'), 15), (('vtnet0', 'udp', '137'), 15), (('vtnet0', 'udp', '28591'), 2)]
+
+== Intervencoes registadas (notas.txt) ==
+2026-12-29 00:13:37 leitura de IP e rotas em 211, 221 e 222 via qm guest exec (ip, ip r), sem alterações
+2026-12-29 15:4x consulta do historico de configuracao da OPNsense pela interface web a partir da 211 (login e leitura, sem alteracoes). Abas do GLPI e do Wazuh abertas na mesma sessao
+2026-12-29 (registado depois, a partir dos alertas do Wazuh) sessoes do Proxmox (de 22:03 a 01:40 e de 15:15 a 17:04) e de login na VM 211 (28/12 22:07, 29/12 15:48 e 16:03) nao anotadas na altura. O operador indica que so fez leituras sugeridas no chat, origem exata nao confirmada.
