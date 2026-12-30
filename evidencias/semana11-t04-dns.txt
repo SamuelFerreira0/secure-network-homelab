@@ -1,0 +1,160 @@
+T04, resolucao de nomes por zona, 30 de dezembro de 2026
+Clientes: admin-gestao (211), cliente-financeiro (212), cliente-staff (213) e cliente-convidado (214). Cada um usa o resolvedor do seu OPNsense, exceto o 214, que usa 9.9.9.9.
+Consultas feitas com getent hosts (resolvedor do sistema). rc=0 resolveu, rc=2 nome nao encontrado. Com dig (timeout 2 s, 1 tentativa): rc=0 respondeu, rc=9 sem resposta.
+
+== Resolvedor de cada VM ==
+-- VM 211
+domain escritorio.test
+nameserver 10.10.10.1
+-- VM 212
+domain escritorio.test
+nameserver 10.10.30.1
+-- VM 213
+domain escritorio.test
+nameserver 10.10.40.1
+-- VM 214
+domain escritorio.test
+nameserver 9.9.9.9
+
+== Firewall do Proxmox da VM 214 ==
+enable: 1
+policy_out: DROP
+OUT ACCEPT -p udp -dport 53 -dest 9.9.9.9
+OUT ACCEPT -p tcp -dport 53 -dest 9.9.9.9
+OUT ACCEPT -p tcp -dport 80
+OUT ACCEPT -p tcp -dport 443
+GROUP log-smb
+
+== Variante A: firewall da VM 214 ligada, 5 runs, 15:00 a 15:02 ==
+inicio 15:00:18
+fim 15:02:17
+# run 1 15:00:18
+211 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+211 getent example.com = rc=0 linhas=2
+212 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+212 getent example.com = rc=0 linhas=2
+213 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+213 getent example.com = rc=0 linhas=2
+214 getent ficheiros.escritorio.test = rc=2 first=
+214 getent example.com = rc=0 linhas=2
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=9 respostas=0
+# run 2 15:00:40
+211 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+211 getent example.com = rc=0 linhas=2
+212 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+212 getent example.com = rc=0 linhas=2
+213 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+213 getent example.com = rc=0 linhas=2
+214 getent ficheiros.escritorio.test = rc=2 first=
+214 getent example.com = rc=0 linhas=2
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=9 respostas=0
+# run 3 15:01:05
+211 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+211 getent example.com = rc=0 linhas=2
+212 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+212 getent example.com = rc=0 linhas=2
+213 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+213 getent example.com = rc=0 linhas=2
+214 getent ficheiros.escritorio.test = rc=2 first=
+214 getent example.com = rc=0 linhas=2
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=9 respostas=0
+# run 4 15:01:27
+211 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+211 getent example.com = rc=0 linhas=2
+212 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+212 getent example.com = rc=0 linhas=2
+213 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+213 getent example.com = rc=0 linhas=2
+214 getent ficheiros.escritorio.test = rc=2 first=
+214 getent example.com = rc=0 linhas=2
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=9 respostas=0
+# run 5 15:01:52
+211 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+211 getent example.com = rc=0 linhas=2
+212 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+212 getent example.com = rc=0 linhas=2
+213 getent ficheiros.escritorio.test = rc=0 first=10.10.20.20
+213 getent example.com = rc=0 linhas=2
+214 getent ficheiros.escritorio.test = rc=2 first=
+214 getent example.com = rc=0 linhas=2
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=9 respostas=0
+-- Registo local do OPNsense, DNS da 214 (acao, protocolo, destino, porta)
+  25 pass udp 9.9.9.9 53
+-- Eventos da firewall do Proxmox no Wazuh, origem 10.10.50.100
+janela 2026-12-30T15:00
+pve 1.1.1.1 53 linhas 1 pacotes_distintos 1
+pve 10.10.50.1 53 linhas 2 pacotes_distintos 2
+janela 2026-12-30T15:01
+pve 1.1.1.1 53 linhas 3 pacotes_distintos 3
+pve 10.10.50.1 53 linhas 2 pacotes_distintos 2
+janela 2026-12-30T15:02:0
+pve 10.10.50.1 53 linhas 1 pacotes_distintos 1
+janela 2026-12-30T15:02:1
+pve 1.1.1.1 53 linhas 1 pacotes_distintos 1
+
+== Variante B: firewall da VM 214 desligada, 5 runs, 15:02 a 15:03 ==
+desligada 15:02:18
+inicio 15:02:38
+fim 15:03:39
+reposta 15:03:40
+# run 1 15:02:38
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=0 respostas=2
+214 dig @9.9.9.9 example.com = rc=0 respostas=2
+# run 2 15:02:49
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=0 respostas=2
+214 dig @9.9.9.9 example.com = rc=0 respostas=2
+# run 3 15:03:02
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=0 respostas=2
+214 dig @9.9.9.9 example.com = rc=0 respostas=2
+# run 4 15:03:14
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=0 respostas=2
+214 dig @9.9.9.9 example.com = rc=0 respostas=2
+# run 5 15:03:27
+214 dig @10.10.50.1 ficheiros.escritorio.test = rc=9 respostas=0
+214 dig @1.1.1.1 example.com = rc=0 respostas=2
+214 dig @9.9.9.9 example.com = rc=0 respostas=2
+-- Registo local do OPNsense, DNS da 214 (acao, protocolo, destino, porta)
+   5 block udp 10.10.50.1 53
+   5 pass udp 1.1.1.1 53
+   5 pass udp 9.9.9.9 53
+-- Eventos do filterlog do OPNsense no Wazuh, origem 10.10.50.100
+janela 2026-12-30T15:02:3
+block 10.10.50.1 53 linhas 1 pacotes_distintos 1
+janela 2026-12-30T15:02:4
+pass 1.1.1.1 53 linhas 1 pacotes_distintos 1
+pass 9.9.9.9 53 linhas 1 pacotes_distintos 1
+janela 2026-12-30T15:02:5
+block 10.10.50.1 53 linhas 1 pacotes_distintos 1
+pass 1.1.1.1 53 linhas 1 pacotes_distintos 1
+pass 9.9.9.9 53 linhas 1 pacotes_distintos 1
+janela 2026-12-30T15:03
+block 10.10.50.1 53 linhas 3 pacotes_distintos 3
+pass 1.1.1.1 53 linhas 3 pacotes_distintos 3
+pass 9.9.9.9 53 linhas 3 pacotes_distintos 3
+-- Eventos da firewall do Proxmox no Wazuh durante a variante B (esperado: nenhum)
+janela 2026-12-30T15:02:3
+janela 2026-12-30T15:02:4
+janela 2026-12-30T15:02:5
+janela 2026-12-30T15:03
+
+== Regras da VLAN 50 no OPNsense ==
+block drop in log on ! vlan05 inet from 10.10.50.0/24 to any
+pass in log quick on vlan05 inet proto udp from any port = bootpc to 255.255.255.255 port = bootps keep state label "523a987e6e1d1e9a96b7d60ab944d61b"
+pass in log quick on vlan05 proto udp from any port = bootpc to (self) port = bootps keep state label "dc55c3c0c47da40794ebb0b2e81c24b7"
+pass in log quick on vlan05 inet proto udp from any port = bootpc to any port = bootps keep state label "6c973c5a-7ffe-4119-b4d7-2f83a9dd6899"
+pass in log quick on vlan05 inet proto tcp from any to ! <RFC1918> port = domain flags S/SA keep state label "9402e92c-17fb-4432-96a1-1f6734b808c1"
+pass in log quick on vlan05 inet proto tcp from any to ! <RFC1918> port = http flags S/SA keep state label "9402e92c-17fb-4432-96a1-1f6734b808c1"
+pass in log quick on vlan05 inet proto tcp from any to ! <RFC1918> port = https flags S/SA keep state label "9402e92c-17fb-4432-96a1-1f6734b808c1"
+pass in log quick on vlan05 inet proto udp from any to ! <RFC1918> port = domain keep state label "9402e92c-17fb-4432-96a1-1f6734b808c1"
+pass in log quick on vlan05 inet proto udp from any to ! <RFC1918> port = http keep state label "9402e92c-17fb-4432-96a1-1f6734b808c1"
+pass in log quick on vlan05 inet proto udp from any to ! <RFC1918> port = https keep state label "9402e92c-17fb-4432-96a1-1f6734b808c1"
+block drop in log quick on vlan05 inet all label "01aa2739-65b3-4d16-aae8-0ee94b4b7033"
