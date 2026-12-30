@@ -1,0 +1,155 @@
+T05 e T06, permissoes das partilhas e SMB1 recusado, 30 de dezembro de 2026
+Servidor: ficheiros (VM 221), nome ficheiros.escritorio.test. Clientes: cliente-financeiro (VM 212, utilizador ana) e cliente-staff (VM 213, utilizador rui), com smbclient e credenciais guardadas na propria VM (nao aparecem aqui).
+T05: por partilha, leitura (ls) e escrita (criar e apagar um ficheiro de 1 linha). OK = permitido. NEGADO = recusado, com o codigo NT_STATUS devolvido. NO_SUCH_FILE na escrita negada e o apagar de um ficheiro que nao chegou a ser criado.
+T06: ls a geral com o protocolo forcado (NT1 = SMB1, SMB2, e SMB3 como controlo positivo). O servidor esta com server min protocol = SMB3.
+Nao testado: utilizadores de Gestao (nao ha utilizador de teste ativo com credenciais).
+
+== Configuracao das partilhas e do protocolo no servidor ==
+[global]
+	server min protocol = SMB3
+[ti]
+	path = /srv/samba/ti
+	read only = No
+	valid users = @gestao
+[financeiro]
+	path = /srv/samba/financeiro
+	read only = No
+	valid users = @financeiro
+[staff]
+	path = /srv/samba/staff
+	read only = No
+	valid users = @staff
+[geral]
+	path = /srv/samba/geral
+	valid users = @gestao @financeiro @staff
+	write list = @gestao
+-- Grupos dos utilizadores de teste
+uid=1001(ana) gid=1004(ana) groups=1004(ana),1001(financeiro),1003(todos)
+uid=1002(rui) gid=1005(rui) groups=1005(rui),50(staff),1003(todos)
+-- Versao do cliente
+Version 4.22.11-Debian-4.22.11+dfsg-0+deb13u1
+
+== Resultados, 5 runs, 15:09 a 15:12 ==
+inicio 15:09:09
+fim 15:12:13
+residuos nas partilhas: 0
+# run 1 15:09:09
+ana ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana financeiro ls SMB3 = OK
+ana financeiro put SMB3 = OK
+ana staff ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana staff put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana geral ls SMB3 = OK
+ana geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+rui ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui staff ls SMB3 = OK
+rui staff put SMB3 = OK
+rui geral ls SMB3 = OK
+rui geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+ana geral ls NT1 = NEGADO NT_STATUS_INVALID_NETWORK_RESPONSE 
+ana geral ls SMB2 = NEGADO NT_STATUS_NOT_SUPPORTED 
+ana geral ls SMB3 = OK
+# run 2 15:09:46
+ana ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana financeiro ls SMB3 = OK
+ana financeiro put SMB3 = OK
+ana staff ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana staff put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana geral ls SMB3 = OK
+ana geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+rui ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui staff ls SMB3 = OK
+rui staff put SMB3 = OK
+rui geral ls SMB3 = OK
+rui geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+ana geral ls NT1 = NEGADO NT_STATUS_INVALID_NETWORK_RESPONSE 
+ana geral ls SMB2 = NEGADO NT_STATUS_NOT_SUPPORTED 
+ana geral ls SMB3 = OK
+# run 3 15:10:21
+ana ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana financeiro ls SMB3 = OK
+ana financeiro put SMB3 = OK
+ana staff ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana staff put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana geral ls SMB3 = OK
+ana geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+rui ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui staff ls SMB3 = OK
+rui staff put SMB3 = OK
+rui geral ls SMB3 = OK
+rui geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+ana geral ls NT1 = NEGADO NT_STATUS_INVALID_NETWORK_RESPONSE 
+ana geral ls SMB2 = NEGADO NT_STATUS_NOT_SUPPORTED 
+ana geral ls SMB3 = OK
+# run 4 15:10:57
+ana ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana financeiro ls SMB3 = OK
+ana financeiro put SMB3 = OK
+ana staff ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana staff put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana geral ls SMB3 = OK
+ana geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+rui ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui staff ls SMB3 = OK
+rui staff put SMB3 = OK
+rui geral ls SMB3 = OK
+rui geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+ana geral ls NT1 = NEGADO NT_STATUS_INVALID_NETWORK_RESPONSE 
+ana geral ls SMB2 = NEGADO NT_STATUS_NOT_SUPPORTED 
+ana geral ls SMB3 = OK
+# run 5 15:11:33
+ana ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana financeiro ls SMB3 = OK
+ana financeiro put SMB3 = OK
+ana staff ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana staff put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+ana geral ls SMB3 = OK
+ana geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+rui ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui financeiro put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+rui staff ls SMB3 = OK
+rui staff put SMB3 = OK
+rui geral ls SMB3 = OK
+rui geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+ana geral ls NT1 = NEGADO NT_STATUS_INVALID_NETWORK_RESPONSE 
+ana geral ls SMB2 = NEGADO NT_STATUS_NOT_SUPPORTED 
+ana geral ls SMB3 = OK
+
+== Resumo (numero de runs com o mesmo resultado) ==
+      5 ana financeiro ls SMB3 = OK
+      5 ana financeiro put SMB3 = OK
+      5 ana geral ls NT1 = NEGADO NT_STATUS_INVALID_NETWORK_RESPONSE 
+      5 ana geral ls SMB2 = NEGADO NT_STATUS_NOT_SUPPORTED 
+     10 ana geral ls SMB3 = OK
+      5 ana geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+      5 ana staff ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+      5 ana staff put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+      5 ana ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+      5 ana ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+      5 rui financeiro ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+      5 rui financeiro put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+      5 rui geral ls SMB3 = OK
+      5 rui geral put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED NT_STATUS_NO_SUCH_FILE 
+      5 rui staff ls SMB3 = OK
+      5 rui staff put SMB3 = OK
+      5 rui ti ls SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
+      5 rui ti put SMB3 = NEGADO NT_STATUS_ACCESS_DENIED 
