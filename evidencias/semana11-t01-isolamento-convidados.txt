@@ -1,0 +1,219 @@
+T01, isolamento dos Convidados, 30 de dezembro de 2026
+Origem: cliente-convidado (VM 214, 10.10.50.100). Destinos: 10.10.10.10, 10.10.20.20, 10.10.30.100 e 10.10.40.100, portas TCP 22 e 445.
+Cada tentativa e uma ligacao TCP com timeout de 3 s (124 = sem resposta). Controlos: DNS a 9.9.9.9 e HTTPS a example.com. O ping nao e prova valida (a firewall da VM descarta ICMP) e foi retirado da analise.
+
+== Firewall do Proxmox da VM 214 (opcoes e regras de saida) ==
+enable: 1
+policy_out: DROP
+OUT ACCEPT -p udp -dport 53 -dest 9.9.9.9
+OUT ACCEPT -p tcp -dport 53 -dest 9.9.9.9
+OUT ACCEPT -p tcp -dport 80
+OUT ACCEPT -p tcp -dport 443
+GROUP log-smb
+
+== Variante A: firewall da VM ligada, 5 runs, 00:20 a 00:27 ==
+inicio 2026-12-30T00:20:01+00:00
+ping 10.10.10.10: 1
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+ping 10.10.20.20: 1
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+ping 10.10.30.100: 1
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+ping 10.10.40.100: 1
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo ping 1.1.1.1: 1
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T00:20:58+00:00
+inicio 2026-12-30T00:21:18+00:00
+ping 10.10.10.10: 1
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+ping 10.10.20.20: 1
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+ping 10.10.30.100: 1
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+ping 10.10.40.100: 1
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo ping 1.1.1.1: 1
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T00:22:14+00:00
+inicio 2026-12-30T00:22:34+00:00
+ping 10.10.10.10: 1
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+ping 10.10.20.20: 1
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+ping 10.10.30.100: 1
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+ping 10.10.40.100: 1
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo ping 1.1.1.1: 1
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T00:23:30+00:00
+inicio 2026-12-30T00:23:50+00:00
+ping 10.10.10.10: 1
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+ping 10.10.20.20: 1
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+ping 10.10.30.100: 1
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+ping 10.10.40.100: 1
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo ping 1.1.1.1: 1
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T00:24:44+00:00
+inicio 2026-12-30T00:25:04+00:00
+ping 10.10.10.10: 1
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+ping 10.10.20.20: 1
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+ping 10.10.30.100: 1
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+ping 10.10.40.100: 1
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo ping 1.1.1.1: 1
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T00:25:59+00:00
+-- Eventos da firewall do Proxmox recebidos no Wazuh (janela 00:2)
+pve 10.10.10.10 22 linhas 15 pacotes_distintos 15
+pve 10.10.10.10 445 linhas 15 pacotes_distintos 15
+pve 10.10.20.20 22 linhas 15 pacotes_distintos 15
+pve 10.10.20.20 445 linhas 15 pacotes_distintos 15
+pve 10.10.30.100 22 linhas 15 pacotes_distintos 15
+pve 10.10.30.100 445 linhas 15 pacotes_distintos 15
+pve 10.10.40.100 22 linhas 15 pacotes_distintos 15
+pve 10.10.40.100 445 linhas 15 pacotes_distintos 15
+pve 143.20.12.2 123 linhas 1 pacotes_distintos 1
+pve 185.11.165.49 123 linhas 1 pacotes_distintos 1
+pve 188.241.16.61 123 linhas 1 pacotes_distintos 1
+pve 193.136.152.71 123 linhas 1 pacotes_distintos 1
+pve 81.193.254.213 123 linhas 2 pacotes_distintos 2
+pve 94.62.171.154 123 linhas 1 pacotes_distintos 1
+
+== Variante B: firewall da VM desligada, 5 runs, 12:50 a 12:55 ==
+firewall 214 desligada 2026-12-30T12:50:15+00:00
+firewall 214 reposta 2026-12-30T12:55:40+00:00
+inicio 2026-12-30T12:50:35+00:00
+CPU:  0.0% user,  0.0% nice,  0.0% system,  0.0% interrupt,  100% idle
+Mem: 59M Active, 535M Inact, 662M Wired, 394M Buf, 2658M Free
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T12:51:15+00:00
+inicio 2026-12-30T12:51:35+00:00
+CPU:  0.0% user,  0.0% nice,  0.4% system,  0.4% interrupt, 99.2% idle
+Mem: 67M Active, 528M Inact, 662M Wired, 394M Buf, 2657M Free
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T12:52:16+00:00
+inicio 2026-12-30T12:52:36+00:00
+CPU:  0.0% user,  0.0% nice,  0.4% system,  0.0% interrupt, 99.6% idle
+Mem: 67M Active, 528M Inact, 662M Wired, 394M Buf, 2657M Free
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T12:53:17+00:00
+inicio 2026-12-30T12:53:37+00:00
+CPU:  0.4% user,  0.0% nice,  0.0% system,  0.4% interrupt, 99.2% idle
+Mem: 67M Active, 528M Inact, 662M Wired, 394M Buf, 2657M Free
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T12:54:18+00:00
+inicio 2026-12-30T12:54:38+00:00
+CPU:  0.0% user,  0.0% nice,  0.0% system,  0.4% interrupt, 99.6% idle
+Mem: 67M Active, 528M Inact, 662M Wired, 394M Buf, 2657M Free
+tcp 10.10.10.10:22: 124
+tcp 10.10.10.10:445: 124
+tcp 10.10.20.20:22: 124
+tcp 10.10.20.20:445: 124
+tcp 10.10.30.100:22: 124
+tcp 10.10.30.100:445: 124
+tcp 10.10.40.100:22: 124
+tcp 10.10.40.100:445: 124
+controlo dns 9.9.9.9: 2
+controlo https example.com: 200
+fim 2026-12-30T12:55:19+00:00
+-- Bloqueios no registo local do OPNsense (vlan05, block)
+10.10.10.10:22 15
+10.10.10.10:445 15
+10.10.20.20:22 15
+10.10.20.20:445 15
+10.10.30.100:22 15
+10.10.30.100:445 15
+10.10.40.100:22 15
+10.10.40.100:445 15
+-- Eventos do filterlog recebidos no Wazuh (janela 12:5)
+block 10.10.10.10 22 linhas 15 pacotes_distintos 15
+block 10.10.10.10 445 linhas 15 pacotes_distintos 15
+block 10.10.20.20 22 linhas 15 pacotes_distintos 15
+block 10.10.20.20 445 linhas 15 pacotes_distintos 15
+block 10.10.30.100 22 linhas 15 pacotes_distintos 15
+block 10.10.30.100 445 linhas 15 pacotes_distintos 15
+block 10.10.40.100 22 linhas 15 pacotes_distintos 15
+block 10.10.40.100 445 linhas 15 pacotes_distintos 15
+pass 104.20.23.154 443 linhas 4 pacotes_distintos 4
+pass 172.66.147.243 443 linhas 1 pacotes_distintos 1
+pass 9.9.9.9 53 linhas 10 pacotes_distintos 10
+-- Alertas da regra 100100 hoje no Wazuh: 5
+-- Resposta automatica (so data e acao)
+2026/12/30 12:50:58 opn-block: add 10.10.50.100 -> {"status"
+2026/12/30 12:51:59 opn-block: abort ou ja bloqueado: 10.10.
+2026/12/30 12:53:00 opn-block: abort ou ja bloqueado: 10.10.
+2026/12/30 12:54:00 opn-block: abort ou ja bloqueado: 10.10.
+2026/12/30 12:55:01 opn-block: abort ou ja bloqueado: 10.10.
+2026/12/30 13:00:03 opn-block: delete 10.10.50.100 -> {"stat
+-- Alias H_BLOQUEADOS depois do teste
+   192.0.2.1
