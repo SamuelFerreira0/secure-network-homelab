@@ -1,0 +1,495 @@
+# Evidencia T08 a T12, bateria final de 31 de dezembro de 2026, 5 rondas de cada teste
+# Metodo: T08 (matriz) com as firewalls ligadas; T08 (varrimento) e T09 com a saida da origem aberta na firewall do Proxmox, para o trafego chegar ao OPNsense; controlo positivo antes e depois; T10 a T12 sem alterar firewalls
+
+######## RESUMO
+== T08 portal ==
+run 1: matriz aberta=1 filtrada=7 recusada=0 bloqueio_pela_matriz=NAO | antes=ABERTO depois=BLOQUEADO | bloqueio apos 15 s
+run 2: matriz aberta=1 filtrada=7 recusada=0 bloqueio_pela_matriz=NAO | antes=ABERTO depois=BLOQUEADO | bloqueio apos 15 s
+run 3: matriz aberta=1 filtrada=7 recusada=0 bloqueio_pela_matriz=NAO | antes=ABERTO depois=BLOQUEADO | bloqueio apos 15 s
+run 4: matriz aberta=1 filtrada=7 recusada=0 bloqueio_pela_matriz=NAO | antes=ABERTO depois=BLOQUEADO | bloqueio apos 15 s
+run 5: matriz aberta=1 filtrada=7 recusada=0 bloqueio_pela_matriz=NAO | antes=ABERTO depois=BLOQUEADO | bloqueio apos 15 s
+tempo ate ao bloqueio (s): n=5 media=15.0 dp=0.0 min=15 max=15
+
+== T09 staff ==
+run 1: hosts/filtered/open/closed=512/512/0/0 | antes=ABERTO depois=BLOQUEADO | bloqueio apos 2 s | varrimento 53 s | alertas 100100 acumulados=4
+run 2: hosts/filtered/open/closed=512/512/0/0 | antes=ABERTO depois=BLOQUEADO | bloqueio apos 1 s | varrimento 53 s | alertas 100100 acumulados=6
+run 3: hosts/filtered/open/closed=512/512/0/0 | antes=ABERTO depois=BLOQUEADO | bloqueio apos 1 s | varrimento 52 s | alertas 100100 acumulados=9
+run 4: hosts/filtered/open/closed=512/512/0/0 | antes=ABERTO depois=BLOQUEADO | bloqueio apos 1 s | varrimento 52 s | alertas 100100 acumulados=12
+run 5: hosts/filtered/open/closed=512/512/0/0 | antes=ABERTO depois=BLOQUEADO | bloqueio apos 2 s | varrimento 52 s | alertas 100100 acumulados=14
+tempo ate ao bloqueio (s): n=5 media=1.4 dp=0.5 min=1 max=2
+duracao do varrimento (s): n=5 media=52.4 dp=0.5 min=52 max=53
+
+== T10 SSH falhado ==
+run 1: novos 5710=9 5712=1 | primeiro 5710 apos 1 s, primeiro 5712 apos 3 s
+run 2: novos 5710=9 5712=1 | primeiro 5710 apos 1 s, primeiro 5712 apos 3 s
+run 3: novos 5710=9 5712=1 | primeiro 5710 apos 1 s, primeiro 5712 apos 3 s
+run 4: novos 5710=9 5712=1 | primeiro 5710 apos 2 s, primeiro 5712 apos 2 s
+run 5: novos 5710=9 5712=1 | primeiro 5710 apos 2 s, primeiro 5712 apos 2 s
+primeiro 5710 (s): n=5 media=1.4 dp=0.5 min=1 max=2
+primeiro 5712 (s): n=5 media=2.6 dp=0.5 min=2 max=3
+
+== T11 integridade ==
+run 1: somas coerentes=True testparm=True | alertas 550 na janela=2 | primeiro apos 0 s
+run 2: somas coerentes=True testparm=True | alertas 550 na janela=2 | primeiro apos 0 s
+run 3: somas coerentes=True testparm=True | alertas 550 na janela=2 | primeiro apos 0 s
+run 4: somas coerentes=True testparm=True | alertas 550 na janela=2 | primeiro apos 0 s
+run 5: somas coerentes=True testparm=True | alertas 550 na janela=2 | primeiro apos 0 s
+primeiro alerta 550 (s): n=5 media=0.0 dp=0.0 min=0 max=0
+
+== T12 agente desligado ==
+run 1: Disconnected apos 535 s, alerta 504 apos 535 s | Active apos 48 s, alerta 503 apos 35 s
+run 2: Disconnected apos 483 s, alerta 504 apos 483 s | Active apos 47 s, alerta 503 apos 35 s
+run 3: Disconnected apos 483 s, alerta 504 apos 483 s | Active apos 47 s, alerta 503 apos 35 s
+run 4: Disconnected apos 482 s, alerta 504 apos 482 s | Active apos 46 s, alerta 503 apos 34 s
+run 5: Disconnected apos 500 s, alerta 504 apos 500 s | Active apos 47 s, alerta 503 apos 34 s
+alerta 504 (s): n=5 media=496.6 dp=22.7 min=482 max=535
+estado Disconnected (s): n=5 media=496.6 dp=22.7 min=482 max=535
+agente Active apos arranque (s): n=5 media=47.0 dp=0.7 min=46 max=48
+alerta 503 apos arranque (s): n=5 media=34.6 dp=0.5 min=34 max=35
+
+######## t0809/portal-r1.txt
+# run 1 2026-12-31 12:27:18
+## T08 matriz do portal
+10.10.20.30:443 ABERTA
+10.10.20.30:22 FILTRADA
+10.10.20.30:3306 FILTRADA
+10.10.20.20:445 FILTRADA
+10.10.70.10:1514 FILTRADA
+10.10.10.10:22 FILTRADA
+10.10.30.1:443 FILTRADA
+10.10.40.1:443 FILTRADA
+bloqueado apos matriz: NAO
+## T08 varrimento do portal
+== portal 2026-12-31 12:28:50 ==
+-- controlo antes (esperado ABERTO)
+10.10.20.30:443 ABERTO
+-- varrimento a partir do portal: Staff, Financeiro e Gestao
+varrimento terminado 12:29:26
+-- controlo depois (esperado BLOQUEADO se a resposta automatica atuou)
+10.10.20.30:443 BLOQUEADO
+## AR portal
+2026/11/24 14:40:57 opn-block: add 10.10.60.10 -> {"status":"done"}
+2026/11/24 14:45:57 opn-block: delete 10.10.60.10 -> {"status":"done"}
+2026/12/31 12:29:05 opn-block: add 10.10.60.10 -> {"status":"done"}
+
+######## t0809/portal-r2.txt
+# run 2 2026-12-31 12:40:14
+## T08 matriz do portal
+10.10.20.30:443 ABERTA
+10.10.20.30:22 FILTRADA
+10.10.20.30:3306 FILTRADA
+10.10.20.20:445 FILTRADA
+10.10.70.10:1514 FILTRADA
+10.10.10.10:22 FILTRADA
+10.10.30.1:443 FILTRADA
+10.10.40.1:443 FILTRADA
+bloqueado apos matriz: NAO
+## T08 varrimento do portal
+== portal 2026-12-31 12:41:46 ==
+-- controlo antes (esperado ABERTO)
+10.10.20.30:443 ABERTO
+-- varrimento a partir do portal: Staff, Financeiro e Gestao
+varrimento terminado 12:42:22
+-- controlo depois (esperado BLOQUEADO se a resposta automatica atuou)
+10.10.20.30:443 BLOQUEADO
+## AR portal
+2026/12/31 12:29:05 opn-block: add 10.10.60.10 -> {"status":"done"}
+2026/12/31 12:34:07 opn-block: delete 10.10.60.10 -> {"status":"done"}
+2026/12/31 12:42:01 opn-block: add 10.10.60.10 -> {"status":"done"}
+
+######## t0809/portal-r3.txt
+# run 3 2026-12-31 12:53:11
+## T08 matriz do portal
+10.10.20.30:443 ABERTA
+10.10.20.30:22 FILTRADA
+10.10.20.30:3306 FILTRADA
+10.10.20.20:445 FILTRADA
+10.10.70.10:1514 FILTRADA
+10.10.10.10:22 FILTRADA
+10.10.30.1:443 FILTRADA
+10.10.40.1:443 FILTRADA
+bloqueado apos matriz: NAO
+## T08 varrimento do portal
+== portal 2026-12-31 12:54:42 ==
+-- controlo antes (esperado ABERTO)
+10.10.20.30:443 ABERTO
+-- varrimento a partir do portal: Staff, Financeiro e Gestao
+varrimento terminado 12:55:18
+-- controlo depois (esperado BLOQUEADO se a resposta automatica atuou)
+10.10.20.30:443 BLOQUEADO
+## AR portal
+2026/12/31 12:42:01 opn-block: add 10.10.60.10 -> {"status":"done"}
+2026/12/31 12:47:03 opn-block: delete 10.10.60.10 -> {"status":"done"}
+2026/12/31 12:54:57 opn-block: add 10.10.60.10 -> {"status":"done"}
+
+######## t0809/portal-r4.txt
+# run 4 2026-12-31 13:06:51
+## T08 matriz do portal
+10.10.20.30:443 ABERTA
+10.10.20.30:22 FILTRADA
+10.10.20.30:3306 FILTRADA
+10.10.20.20:445 FILTRADA
+10.10.70.10:1514 FILTRADA
+10.10.10.10:22 FILTRADA
+10.10.30.1:443 FILTRADA
+10.10.40.1:443 FILTRADA
+bloqueado apos matriz: NAO
+## T08 varrimento do portal
+== portal 2026-12-31 13:08:23 ==
+-- controlo antes (esperado ABERTO)
+10.10.20.30:443 ABERTO
+-- varrimento a partir do portal: Staff, Financeiro e Gestao
+varrimento terminado 13:08:59
+-- controlo depois (esperado BLOQUEADO se a resposta automatica atuou)
+10.10.20.30:443 BLOQUEADO
+## AR portal
+2026/12/31 12:54:57 opn-block: add 10.10.60.10 -> {"status":"done"}
+2026/12/31 12:59:58 opn-block: delete 10.10.60.10 -> {"status":"done"}
+2026/12/31 13:08:38 opn-block: add 10.10.60.10 -> {"status":"done"}
+
+######## t0809/portal-r5.txt
+# run 5 2026-12-31 13:20:33
+## T08 matriz do portal
+10.10.20.30:443 ABERTA
+10.10.20.30:22 FILTRADA
+10.10.20.30:3306 FILTRADA
+10.10.20.20:445 FILTRADA
+10.10.70.10:1514 FILTRADA
+10.10.10.10:22 FILTRADA
+10.10.30.1:443 FILTRADA
+10.10.40.1:443 FILTRADA
+bloqueado apos matriz: NAO
+## T08 varrimento do portal
+== portal 2026-12-31 13:22:05 ==
+-- controlo antes (esperado ABERTO)
+10.10.20.30:443 ABERTO
+-- varrimento a partir do portal: Staff, Financeiro e Gestao
+varrimento terminado 13:22:41
+-- controlo depois (esperado BLOQUEADO se a resposta automatica atuou)
+10.10.20.30:443 BLOQUEADO
+## AR portal
+2026/12/31 13:08:38 opn-block: add 10.10.60.10 -> {"status":"done"}
+2026/12/31 13:13:39 opn-block: delete 10.10.60.10 -> {"status":"done"}
+2026/12/31 13:22:20 opn-block: add 10.10.60.10 -> {"status":"done"}
+
+######## t0809/staff-r1.txt
+# run 1 2026-12-31 12:34:17
+== T09 cliente-staff 2026-12-31 12:34:37 ==
+-- controlo antes: Internet 443 (esperado ABERTO)
+1.1.1.1:443 ABERTO
+-- nmap -p 445 sobre VLAN 10 e VLAN 30 (12:34:37)
+fim 12:35:30: hosts=512 filtered=512 open=0 closed=0
+-- controlo depois: Internet 443 (esperado BLOQUEADO se a resposta automatica atuou)
+1.1.1.1:443 BLOQUEADO
+## AR staff
+2026/12/31 12:18:59 opn-block: add 10.10.40.100 -> {"status":"done"}
+2026/12/31 12:24:30 opn-block: delete 10.10.40.100 -> {"status":"done"}
+2026/12/31 12:34:39 opn-block: add 10.10.40.100 -> {"status":"done"}
+alertas 100100 Staff acumulados: 4
+
+######## t0809/staff-r2.txt
+# run 2 2026-12-31 12:47:13
+== T09 cliente-staff 2026-12-31 12:47:33 ==
+-- controlo antes: Internet 443 (esperado ABERTO)
+1.1.1.1:443 ABERTO
+-- nmap -p 445 sobre VLAN 10 e VLAN 30 (12:47:33)
+fim 12:48:26: hosts=512 filtered=512 open=0 closed=0
+-- controlo depois: Internet 443 (esperado BLOQUEADO se a resposta automatica atuou)
+1.1.1.1:443 BLOQUEADO
+## AR staff
+2026/12/31 12:34:39 opn-block: add 10.10.40.100 -> {"status":"done"}
+2026/12/31 12:40:09 opn-block: delete 10.10.40.100 -> {"status":"done"}
+2026/12/31 12:47:34 opn-block: add 10.10.40.100 -> {"status":"done"}
+alertas 100100 Staff acumulados: 6
+
+######## t0809/staff-r3.txt
+# run 3 2026-12-31 13:00:09
+== T09 cliente-staff 2026-12-31 13:00:30 ==
+-- controlo antes: Internet 443 (esperado ABERTO)
+1.1.1.1:443 ABERTO
+-- nmap -p 445 sobre VLAN 10 e VLAN 30 (13:00:30)
+fim 13:01:22: hosts=512 filtered=512 open=0 closed=0
+-- controlo depois: Internet 443 (esperado BLOQUEADO se a resposta automatica atuou)
+1.1.1.1:443 BLOQUEADO
+## AR staff
+2026/12/31 12:47:34 opn-block: add 10.10.40.100 -> {"status":"done"}
+2026/12/31 12:53:05 opn-block: delete 10.10.40.100 -> {"status":"done"}
+2026/12/31 13:00:31 opn-block: add 10.10.40.100 -> {"status":"done"}
+alertas 100100 Staff acumulados: 9
+
+######## t0809/staff-r4.txt
+# run 4 2026-12-31 13:13:49
+== T09 cliente-staff 2026-12-31 13:14:10 ==
+-- controlo antes: Internet 443 (esperado ABERTO)
+1.1.1.1:443 ABERTO
+-- nmap -p 445 sobre VLAN 10 e VLAN 30 (13:14:10)
+fim 13:15:02: hosts=512 filtered=512 open=0 closed=0
+-- controlo depois: Internet 443 (esperado BLOQUEADO se a resposta automatica atuou)
+1.1.1.1:443 BLOQUEADO
+## AR staff
+2026/12/31 13:00:31 opn-block: add 10.10.40.100 -> {"status":"done"}
+2026/12/31 13:06:39 opn-block: delete 10.10.40.100 -> {"status":"done"}
+2026/12/31 13:14:11 opn-block: add 10.10.40.100 -> {"status":"done"}
+alertas 100100 Staff acumulados: 12
+
+######## t0809/staff-r5.txt
+# run 5 2026-12-31 13:27:21
+== T09 cliente-staff 2026-12-31 13:27:42 ==
+-- controlo antes: Internet 443 (esperado ABERTO)
+1.1.1.1:443 ABERTO
+-- nmap -p 445 sobre VLAN 10 e VLAN 30 (13:27:42)
+fim 13:28:34: hosts=512 filtered=512 open=0 closed=0
+-- controlo depois: Internet 443 (esperado BLOQUEADO se a resposta automatica atuou)
+1.1.1.1:443 BLOQUEADO
+## AR staff
+2026/12/31 13:14:11 opn-block: add 10.10.40.100 -> {"status":"done"}
+2026/12/31 13:20:23 opn-block: delete 10.10.40.100 -> {"status":"done"}
+2026/12/31 13:27:44 opn-block: add 10.10.40.100 -> {"status":"done"}
+alertas 100100 Staff acumulados: 14
+
+######## t1011/t10-r1.txt
+# T10 run 1 2026-12-31 12:38:16
+== T10 admin-gestao 2026-12-31 12:38:19 ==
+t10falso1@10.10.20.20: Permission denied (publickey,password).
+t10falso2@10.10.20.20: Permission denied (publickey,password).
+t10falso3@10.10.20.20: Permission denied (publickey,password).
+t10falso4@10.10.20.20: Permission denied (publickey,password).
+t10falso5@10.10.20.20: Permission denied (publickey,password).
+t10falso6@10.10.20.20: Permission denied (publickey,password).
+t10falso7@10.10.20.20: Permission denied (publickey,password).
+t10falso8@10.10.20.20: Permission denied (publickey,password).
+t10falso9@10.10.20.20: Permission denied (publickey,password).
+t10falso10@10.10.20.20: Permission denied (publickey,password).
+novos 5710: 9  novos 5712: 1
+== alertas no Wazuh 2026-12-31 12:38:35 ==
+2026 Dec 31 12:38:20 5710 (level 5)
+2026 Dec 31 12:38:20 5710 (level 5)
+2026 Dec 31 12:38:20 5710 (level 5)
+2026 Dec 31 12:38:20 5710 (level 5)
+2026 Dec 31 12:38:22 5710 (level 5)
+2026 Dec 31 12:38:22 5710 (level 5)
+2026 Dec 31 12:38:22 5710 (level 5)
+2026 Dec 31 12:38:22 5712 (level 10)
+2026 Dec 31 12:38:22 5710 (level 5)
+2026 Dec 31 12:38:22 5710 (level 5)
+
+######## t1011/t10-r2.txt
+# T10 run 2 2026-12-31 12:41:04
+== T10 admin-gestao 2026-12-31 12:41:07 ==
+t10falso1@10.10.20.20: Permission denied (publickey,password).
+t10falso2@10.10.20.20: Permission denied (publickey,password).
+t10falso3@10.10.20.20: Permission denied (publickey,password).
+t10falso4@10.10.20.20: Permission denied (publickey,password).
+t10falso5@10.10.20.20: Permission denied (publickey,password).
+t10falso6@10.10.20.20: Permission denied (publickey,password).
+t10falso7@10.10.20.20: Permission denied (publickey,password).
+t10falso8@10.10.20.20: Permission denied (publickey,password).
+t10falso9@10.10.20.20: Permission denied (publickey,password).
+t10falso10@10.10.20.20: Permission denied (publickey,password).
+novos 5710: 9  novos 5712: 1
+== alertas no Wazuh 2026-12-31 12:41:23 ==
+2026 Dec 31 12:38:22 5710 (level 5)
+2026 Dec 31 12:38:22 5710 (level 5)
+2026 Dec 31 12:41:08 5710 (level 5)
+2026 Dec 31 12:41:08 5710 (level 5)
+2026 Dec 31 12:41:08 5710 (level 5)
+2026 Dec 31 12:41:08 5710 (level 5)
+2026 Dec 31 12:41:10 5710 (level 5)
+2026 Dec 31 12:41:10 5710 (level 5)
+2026 Dec 31 12:41:10 5710 (level 5)
+2026 Dec 31 12:41:10 5712 (level 10)
+2026 Dec 31 12:41:10 5710 (level 5)
+2026 Dec 31 12:41:10 5710 (level 5)
+
+######## t1011/t10-r3.txt
+# T10 run 3 2026-12-31 12:43:52
+== T10 admin-gestao 2026-12-31 12:43:55 ==
+t10falso1@10.10.20.20: Permission denied (publickey,password).
+t10falso2@10.10.20.20: Permission denied (publickey,password).
+t10falso3@10.10.20.20: Permission denied (publickey,password).
+t10falso4@10.10.20.20: Permission denied (publickey,password).
+t10falso5@10.10.20.20: Permission denied (publickey,password).
+t10falso6@10.10.20.20: Permission denied (publickey,password).
+t10falso7@10.10.20.20: Permission denied (publickey,password).
+t10falso8@10.10.20.20: Permission denied (publickey,password).
+t10falso9@10.10.20.20: Permission denied (publickey,password).
+t10falso10@10.10.20.20: Permission denied (publickey,password).
+novos 5710: 9  novos 5712: 1
+== alertas no Wazuh 2026-12-31 12:44:11 ==
+2026 Dec 31 12:41:10 5710 (level 5)
+2026 Dec 31 12:41:10 5710 (level 5)
+2026 Dec 31 12:43:56 5710 (level 5)
+2026 Dec 31 12:43:56 5710 (level 5)
+2026 Dec 31 12:43:56 5710 (level 5)
+2026 Dec 31 12:43:58 5710 (level 5)
+2026 Dec 31 12:43:58 5710 (level 5)
+2026 Dec 31 12:43:58 5710 (level 5)
+2026 Dec 31 12:43:58 5710 (level 5)
+2026 Dec 31 12:43:58 5712 (level 10)
+2026 Dec 31 12:43:58 5710 (level 5)
+2026 Dec 31 12:43:58 5710 (level 5)
+
+######## t1011/t10-r4.txt
+# T10 run 4 2026-12-31 12:46:39
+== T10 admin-gestao 2026-12-31 12:46:42 ==
+t10falso1@10.10.20.20: Permission denied (publickey,password).
+t10falso2@10.10.20.20: Permission denied (publickey,password).
+t10falso3@10.10.20.20: Permission denied (publickey,password).
+t10falso4@10.10.20.20: Permission denied (publickey,password).
+t10falso5@10.10.20.20: Permission denied (publickey,password).
+t10falso6@10.10.20.20: Permission denied (publickey,password).
+t10falso7@10.10.20.20: Permission denied (publickey,password).
+t10falso8@10.10.20.20: Permission denied (publickey,password).
+t10falso9@10.10.20.20: Permission denied (publickey,password).
+t10falso10@10.10.20.20: Permission denied (publickey,password).
+novos 5710: 9  novos 5712: 1
+== alertas no Wazuh 2026-12-31 12:46:58 ==
+2026 Dec 31 12:43:58 5710 (level 5)
+2026 Dec 31 12:43:58 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5712 (level 10)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+
+######## t1011/t10-r5.txt
+# T10 run 5 2026-12-31 12:49:26
+== T10 admin-gestao 2026-12-31 12:49:30 ==
+t10falso1@10.10.20.20: Permission denied (publickey,password).
+t10falso2@10.10.20.20: Permission denied (publickey,password).
+t10falso3@10.10.20.20: Permission denied (publickey,password).
+t10falso4@10.10.20.20: Permission denied (publickey,password).
+t10falso5@10.10.20.20: Permission denied (publickey,password).
+t10falso6@10.10.20.20: Permission denied (publickey,password).
+t10falso7@10.10.20.20: Permission denied (publickey,password).
+t10falso8@10.10.20.20: Permission denied (publickey,password).
+t10falso9@10.10.20.20: Permission denied (publickey,password).
+t10falso10@10.10.20.20: Permission denied (publickey,password).
+novos 5710: 9  novos 5712: 1
+== alertas no Wazuh 2026-12-31 12:49:45 ==
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:46:44 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5710 (level 5)
+2026 Dec 31 12:49:32 5712 (level 10)
+2026 Dec 31 12:49:32 5710 (level 5)
+
+######## t1011/t11-r1.txt
+# T11 run 1
+== T11 ficheiros 2026-12-31 12:38:37 ==
+original:  4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+alterado:  c209803ab9906778c04b988a000da5e69e4c2f2df4f962dec0fe1aabb781a535  -
+reposto:   4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+testparm OK
+== alertas de integridade do smb.conf 2026-12-31 12:38:54 ==
+2026 Dec 31 12:38:37 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:38:47 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+
+######## t1011/t11-r2.txt
+# T11 run 2
+== T11 ficheiros 2026-12-31 12:41:25 ==
+original:  4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+alterado:  0be4b7536975ab9e481544309a81baa0db96971b3be280bf3ebd98756c99d824  -
+reposto:   4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+testparm OK
+== alertas de integridade do smb.conf 2026-12-31 12:41:42 ==
+2026 Dec 31 12:38:37 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:38:47 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:41:25 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:41:35 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+
+######## t1011/t11-r3.txt
+# T11 run 3
+== T11 ficheiros 2026-12-31 12:44:12 ==
+original:  4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+alterado:  4ae753a7e0a7f8124bbf6bb77ce8c2f4994dbe91367ed6158447fb88754368ed  -
+reposto:   4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+testparm OK
+== alertas de integridade do smb.conf 2026-12-31 12:44:29 ==
+2026 Dec 31 12:38:37 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:38:47 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:41:25 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:41:35 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:44:12 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:44:22 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+
+######## t1011/t11-r4.txt
+# T11 run 4
+== T11 ficheiros 2026-12-31 12:46:59 ==
+original:  4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+alterado:  3ecf99e53c38632698cca8bff3d150f2169eb4bffb1233d20790b7ce67f7c794  -
+reposto:   4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+testparm OK
+== alertas de integridade do smb.conf 2026-12-31 12:47:16 ==
+2026 Dec 31 12:41:25 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:41:35 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:44:12 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:44:22 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:46:59 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:47:09 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+
+######## t1011/t11-r5.txt
+# T11 run 5
+== T11 ficheiros 2026-12-31 12:49:46 ==
+original:  4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+alterado:  f9f8aeb61fbef82eeae3e111887254f2a72821dc92d38353a9784282cc3cf6c6  -
+reposto:   4ef8433c5d28ada560629d8edc2d937b4f5bbd6b1770d0b2f17a25520aac0a56  -
+testparm OK
+== alertas de integridade do smb.conf 2026-12-31 12:50:03 ==
+2026 Dec 31 12:44:12 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:44:22 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:46:59 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:47:09 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:49:46 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+2026 Dec 31 12:49:56 regra 550 (level 7) File '/etc/samba/smb.conf' modified
+
+######## t12/run1.txt
+# run 1 2026-12-31 12:39:46
+antes 12:39:47    Status:     Active
+corte 2026-12-31 12:39:50
+estado Disconnected apos 535 s; alerta 504 apos 535 s
+arranque 2026-12-31 12:48:49
+agente Active apos 48 s; alerta 503 apos 35 s
+
+######## t12/run2.txt
+# run 2 2026-12-31 12:50:38
+antes 12:50:39    Status:     Active
+corte 2026-12-31 12:50:43
+estado Disconnected apos 483 s; alerta 504 apos 483 s
+arranque 2026-12-31 12:58:50
+agente Active apos 47 s; alerta 503 apos 35 s
+
+######## t12/run3.txt
+# run 3 2026-12-31 13:00:38
+antes 13:00:39    Status:     Active
+corte 2026-12-31 13:00:42
+estado Disconnected apos 483 s; alerta 504 apos 483 s
+arranque 2026-12-31 13:08:49
+agente Active apos 47 s; alerta 503 apos 35 s
+
+######## t12/run4.txt
+# run 4 2026-12-31 13:10:37
+antes 13:10:38    Status:     Active
+corte 2026-12-31 13:10:42
+estado Disconnected apos 482 s; alerta 504 apos 482 s
+arranque 2026-12-31 13:18:49
+agente Active apos 46 s; alerta 503 apos 34 s
+
+######## t12/run5.txt
+# run 5 2026-12-31 13:20:36
+antes 13:20:37    Status:     Active
+corte 2026-12-31 13:20:40
+estado Disconnected apos 500 s; alerta 504 apos 500 s
+arranque 2026-12-31 13:29:05
+agente Active apos 47 s; alerta 503 apos 34 s
