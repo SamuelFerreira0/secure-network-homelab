@@ -60,6 +60,12 @@ Os ficheiros originais ficam fora do repositório (têm endereços internos), co
 | `semana10-t22-same-vlan.txt` | T22: tráfego do `glpi` na mesma VLAN. Primeiro teste (para `ficheiros`, já registado por regra explícita), teste isolado para o OPNsense antes e depois do grupo `log-smb` (o 445 só passa a aparecer no registo depois) e alertas no Wazuh (regras 100201 e 100202, agente `pve`) | DE.MC-1, DE.AE-1, PR.TP-1 |
 | `semana10-volume-registos.txt` | Volume dos eventos guardados com `logall_json` (primeira estimativa e medição de cerca de 1 h): eventos por hora, MB por dia e extrapolação a 90 dias | DE.MC-1, PR.TP-1 |
 
+## Bateria final (semana 12)
+
+| Ficheiro | Para quê | Subcategorias QNRCS |
+|---|---|---|
+| `semana12-t08-t12.txt` | T08 a T12 repetidos 5 vezes cada, com controlo positivo: resumo com média e desvio padrão no topo e as 25 rondas em bruto. T08 (contenção da DMZ e varrimento a partir do portal), T09 (varrimento SMB da Staff), T10 (SSH falhado), T11 (integridade do `smb.conf`) e T12 (agente desligado e recuperação) | A ligar na matriz do relatório (secção 5.2) |
+
 ## A partir da semana 9
 
 Os testes T17 a T23 e as medições das camadas entram aqui com o prefixo `semanaN-` e passam a constar desta tabela, ligados à subcategoria que sustentam.
