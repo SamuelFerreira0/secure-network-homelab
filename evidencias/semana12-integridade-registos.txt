@@ -1,0 +1,18 @@
+PR.TP-1 Integridade, relógios e retenção dos registos (2027-01-02)
+
+Retenção
+O ficheiro /etc/cron.d/wazuh-retencao-90d da VM 223 corre todos os dias e apaga os ficheiros de /var/ossec/logs/alerts e /var/ossec/logs/archives com mais de 90 dias. O resultado fica em /var/log/wazuh-retencao.log.
+
+Integridade
+O Wazuh gera um ficheiro .sum por cada ficheiro de alertas rodado. O .sum tem MD5, SHA1 e SHA256 do ficheiro (Current checksum) e do encadeamento com o dia anterior (Chained checksum).
+Verificação no ficheiro ossec-alerts-10.json de dezembro, com os primeiros 16 caracteres do SHA256.
+sum: 33fa987a7dde4a4b
+descomprimido: 33fa987a7dde4a4b
+gz: c1d1bce4968061bc
+O valor do .sum coincide com o do ficheiro descomprimido. O gz difere porque a soma é calculada antes de comprimir.
+
+Relógios
+timedatectl nas VMs 211, 212, 213, 221, 222 e 223 e no pve: System clock synchronized: yes e NTP service: active.
+
+Limite
+Os .sum ficam no mesmo servidor que os registos. Detetam alterações acidentais e parciais, mas quem tivesse root na VM 223 podia refazê-los. Não há cópia fora da máquina.
