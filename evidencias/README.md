@@ -60,6 +60,24 @@ Os ficheiros originais ficam fora do repositório (têm endereços internos), co
 | `semana10-t22-same-vlan.txt` | T22: tráfego do `glpi` na mesma VLAN. Primeiro teste (para `ficheiros`, já registado por regra explícita), teste isolado para o OPNsense antes e depois do grupo `log-smb` (o 445 só passa a aparecer no registo depois) e alertas no Wazuh (regras 100201 e 100202, agente `pve`) | DE.MC-1, DE.AE-1, PR.TP-1 |
 | `semana10-volume-registos.txt` | Volume dos eventos guardados com `logall_json` (primeira estimativa e medição de cerca de 1 h): eventos por hora, MB por dia e extrapolação a 90 dias | DE.MC-1, PR.TP-1 |
 
+## Execução de novembro dos T07 e T13 a T16 (semana 7)
+
+Cópias com as linhas que podiam conter chaves ou palavras-passe removidas e substituídas por uma marca. Os originais ficam fora do repositório.
+
+| Ficheiro | Para quê | Subcategorias QNRCS |
+|---|---|---|
+| `semana7-t07-portal-externo.txt` | T07: portas do portal vistas da rede de casa (80 e 443 abertas, 22, 445, 3306 e 8006 fechadas), página do GLPI e redirecionamento da porta 80 para HTTPS | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t13-onboarding.txt` | T13: onboarding de um utilizador por departamento, nove verificações de acesso às partilhas, ficheiros gerados e grupos (linhas removidas) | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t13-t14-vpn.txt` | T13 e T14: VPN com os três perfis (handshake, portas abertas e fechadas por perfil, DNS pela VPN) | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t14-vpn-staff.txt` | T14: perfil Staff da VPN (portas abertas e fechadas, DNS pela VPN) | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t15-offboarding.txt` | T15: offboarding de um utilizador (acesso às partilhas antes e depois, registo e auditoria, linhas removidas) | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t15-vpn.txt` | T15: VPN depois do offboarding (sem handshake, porta 445 fechada) | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t15-auditoria.txt` | T15: alteração ao script de auditoria e resultado (contas desativadas listadas, 0 alertas, 3 avisos) | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t16-vzdump-ficheiros.txt` | T16: backup da VM `ficheiros` com vzdump | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t16-checksums-antes.txt` | T16: somas SHA-256, donos e permissões antes do backup | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t16-restauro.txt` | T16: restauro numa VM nova e somas depois | A ligar na matriz do relatório (secção 5.2) |
+| `semana7-t16-unbound.txt` | T16: consultas DNS, uma por segundo, com o Unbound parado | A ligar na matriz do relatório (secção 5.2) |
+
 ## Bateria final (semana 12)
 
 | Ficheiro | Para quê | Subcategorias QNRCS |
