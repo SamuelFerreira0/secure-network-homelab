@@ -1,0 +1,17 @@
+sintaxe OK
+--- diff ---
+23a24,25
+>   elif [[ "$estado" == desativado* ]]; then
+>     echo "INFO   $u: conta desativada ($estado)"
+--- auditoria ---
+Auditoria de contas em 2026-11-21 20:40 (limite de idade: 90 dias)
+AVISO  admin1: conta Samba sem registo de onboarding
+AVISO  ana: conta Samba sem registo de onboarding
+AVISO  rui: conta Samba sem registo de onboarding
+INFO   t13financeiro: conta desativada (desativado-2026-11-11)
+INFO   t13gestao: conta desativada (desativado-2026-11-21)
+INFO   t13staff: conta desativada (desativado-2026-11-03)
+INFO   tfinanceiro: conta desativada (desativado-2026-11-21)
+INFO   tgestao: conta desativada (desativado-2026-11-21)
+INFO   tstaff: conta desativada (desativado-2026-11-21)
+Resumo: 0 alerta(s)

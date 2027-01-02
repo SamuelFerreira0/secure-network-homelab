@@ -1,0 +1,31 @@
+=== T15 offboarding de tstaff 2026-11-21 19:43:35 ===
+--- antes ---
+tstaff -> staff: ACESSO (esperado ACESSO) OK
+tstaff -> geral: ACESSO (esperado ACESSO) OK
+tstaff -> ti: NEGADO (esperado NEGADO) OK
+--- offboarding ---
+================================================
+Offboarding: tstaff (staff)
+Conta Samba: desativada [DU         ]
+Grupo staff: removido
+Ficheiros arquivados: 0
+[linha removida antes de publicar: dado sensivel]
+------------------------------------------------
+Falta fazer a mao:
+ 1. GLPI: desativar a conta de tstaff
+[linha removida antes de publicar: dado sensivel]
+================================================
+--- depois ---
+tstaff -> staff: NEGADO (esperado NEGADO) OK
+tstaff -> geral: NEGADO (esperado NEGADO) OK
+tstaff -> ti: NEGADO (esperado NEGADO) OK
+--- registo ---
+2026-11-21,tstaff,staff,teste,10.10.90.41,desativado-2026-11-21
+t13gestao tfinanceiro tgestao 
+sem arquivo (nenhum ficheiro do utilizador)
+--- auditoria ---
+Auditoria de contas em 2026-11-21 19:43 (limite de idade: 90 dias)
+AVISO  admin1: conta Samba sem registo de onboarding
+AVISO  ana: conta Samba sem registo de onboarding
+AVISO  rui: conta Samba sem registo de onboarding
+Resumo: 0 alerta(s)

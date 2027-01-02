@@ -1,0 +1,13 @@
+== T07 portal visto da rede de casa 2026-11-20 22:37:56 ==
+192.168.1.180:80 ABERTA
+192.168.1.180:443 ABERTA
+192.168.1.180:22 FECHADA
+192.168.1.180:445 FECHADA
+192.168.1.180:3306 FECHADA
+192.168.1.180:8006 FECHADA
+HTTPS 200
+<title>Autenticação - GLPI
+-- porta 80
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.22.1
+Date: Fri, 20 Nov 2026 22:38:01 GMT

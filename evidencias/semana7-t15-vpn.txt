@@ -1,0 +1,5 @@
+2026-11-21 19:46:47
+[#] ip -4 route add 10.10.0.0/16 dev wg-tstaff
+handshake: nao
+445: FECHADA (OK)
+[#] ip link delete dev wg-tstaff

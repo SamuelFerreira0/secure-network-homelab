@@ -1,0 +1,56 @@
+== T13 onboarding 2026-11-21 19:06:08 ==
+================================================
+Utilizador criado: tgestao (Gestão)
+IP VPN: 10.10.90.11
+[linha removida antes de publicar: dado sensivel]
+Ficheiros em: /opt/onboarding/out/tgestao
+------------------------------------------------
+Falta fazer a mao:
+ 1. GLPI: criar a conta com o perfil do departamento
+ 2. OPNsense: registar o perfil VPN (chave publica e IP acima)
+[linha removida antes de publicar: dado sensivel]
+================================================
+================================================
+Utilizador criado: tfinanceiro (Financeiro)
+IP VPN: 10.10.90.31
+[linha removida antes de publicar: dado sensivel]
+Ficheiros em: /opt/onboarding/out/tfinanceiro
+------------------------------------------------
+Falta fazer a mao:
+ 1. GLPI: criar a conta com o perfil do departamento
+ 2. OPNsense: registar o perfil VPN (chave publica e IP acima)
+[linha removida antes de publicar: dado sensivel]
+================================================
+================================================
+Utilizador criado: tstaff (Staff)
+IP VPN: 10.10.90.41
+[linha removida antes de publicar: dado sensivel]
+Ficheiros em: /opt/onboarding/out/tstaff
+------------------------------------------------
+Falta fazer a mao:
+ 1. GLPI: criar a conta com o perfil do departamento
+ 2. OPNsense: registar o perfil VPN (chave publica e IP acima)
+[linha removida antes de publicar: dado sensivel]
+================================================
+== acesso as partilhas
+tgestao -> ti: ACESSO (esperado ACESSO) OK
+tgestao -> geral: ACESSO (esperado ACESSO) OK
+tgestao -> financeiro: NEGADO (esperado NEGADO) OK
+tfinanceiro -> financeiro: ACESSO (esperado ACESSO) OK
+tfinanceiro -> geral: ACESSO (esperado ACESSO) OK
+tfinanceiro -> staff: NEGADO (esperado NEGADO) OK
+tstaff -> staff: ACESSO (esperado ACESSO) OK
+tstaff -> geral: ACESSO (esperado ACESSO) OK
+tstaff -> ti: NEGADO (esperado NEGADO) OK
+== ficheiros gerados
+tgestao: guia-tgestao.md wg-tgestao.conf  | Address = 10.10.90.11/32 | marcadores no guia: 0 | chave do servidor por preencher: 0
+tfinanceiro: guia-tfinanceiro.md wg-tfinanceiro.conf  | Address = 10.10.90.31/32 | marcadores no guia: 0 | chave do servidor por preencher: 0
+tstaff: guia-tstaff.md wg-tstaff.conf  | Address = 10.10.90.41/32 | marcadores no guia: 0 | chave do servidor por preencher: 0
+== grupos
+gestao:x:1002:admin1,t13gestao,tgestao
+financeiro:x:1001:ana,tfinanceiro
+staff:x:50:rui,tstaff
+== registo
+[linha removida antes de publicar: dado sensivel]
+[linha removida antes de publicar: dado sensivel]
+[linha removida antes de publicar: dado sensivel]

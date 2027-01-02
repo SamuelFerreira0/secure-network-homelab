@@ -1,0 +1,27 @@
+=== T16 restauro 2026-11-21 19:50:20 de /var/lib/vz/dump/vzdump-qemu-221-2026_11_21-19_49_04.vma.zst ===
+total bytes read 12884901888, sparse bytes 10352988160 (80.3%)
+space reduction due to 4K zero blocks 2.52%
+rescan volumes...
+restauro concluido em 9 s
+VM restaurada pronta (guest agent) em 17 s apos o arranque
+--- checksums ---
+653348e4ca0dd4d725dc506ee030a0feb0fdb2fcbe7e6c554753601bf6fff6fa  /srv/samba/financeiro/t16-financeiro.bin
+766dac46b91006d8899cad03af664eaf7e886a36ef1f7ecf25383c05d778491c  /srv/samba/financeiro/t16-financeiro.txt
+6e338bc74669b9cb5b313ee18690eb326cb169c1c262de048fa5beaa43b6d8ca  /srv/samba/geral/t16-geral.bin
+d668fdb7e7a624b8e6dbc41cda78d271aa7f6028fcf5525d9880ed13537a45f2  /srv/samba/geral/t16-geral.txt
+cff78e5f7d6d63567fdb5256695ca133961a670bd94267a43baacb29f5612de0  /srv/samba/staff/t16-staff.bin
+1a65b7cfea8f9c61962d3ede6639610c5e28b624bc10b91226d20ffa6ad5096c  /srv/samba/staff/t16-staff.txt
+f4c1f87391bd1c065503d83e64f75bed6a97591548341ebda6c46e1f61cde9e4  /srv/samba/ti/t16-ti.bin
+b3584f02fa6b4b160e80279d97a88c8f4a3c790a260fb806655ee61e8911d14e  /srv/samba/ti/t16-ti.txt
+--- dono, grupo e permissoes ---
+root:financeiro 660 /srv/samba/financeiro/t16-financeiro.bin
+root:financeiro 660 /srv/samba/financeiro/t16-financeiro.txt
+root:gestao 660 /srv/samba/geral/t16-geral.bin
+root:gestao 660 /srv/samba/geral/t16-geral.txt
+root:staff 660 /srv/samba/staff/t16-staff.bin
+root:staff 660 /srv/samba/staff/t16-staff.txt
+root:gestao 660 /srv/samba/ti/t16-ti.bin
+root:gestao 660 /srv/samba/ti/t16-ti.txt
+--- servicos ---
+active
+activating
