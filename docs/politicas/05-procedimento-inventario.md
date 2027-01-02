@@ -33,7 +33,7 @@ Neste momento o servidor WireGuard não tem perfis ativos. Dispositivos de admin
 2. **Atribuir endereço e zona:** os servidores têm IP fixo abaixo de `.100`, e os clientes recebem reserva ou DHCP da sua VLAN. Os fluxos permitidos do ativo ficam no modelo de referência (documento 1).
 3. **Verificar o que existe:** comparar o inventário com as fontes reais.
    - No hipervisor: `qm list` e `pct list`. Esperados, em execução: 100, 211, 212, 213, 214, 221, 222, 223 e 230.
-   - No OPNsense: lista de concessões e reservas do Kea, por VLAN.
+   - No OPNsense: lista de leases e reservas do Kea (Services, Kea DHCP, Leases DHCPv4), por VLAN.
    - No Wazuh: `/var/ossec/bin/agent_control -l`. Esperados: seis agentes ativos (`ficheiros`, `glpi`, `admin-gestao`, `cliente-financeiro`, `cliente-staff`, `pve`).
 4. **Tratar diferenças:** um ativo no sistema que não está no inventário, ou o contrário, abre um registo no documento 4. Um dispositivo desconhecido trata-se como incidente (documento 6) e a origem bloqueia-se.
 5. **Remover ao desativar:** o ativo sai do inventário, e o endereço e as regras associadas são retirados.
@@ -48,6 +48,6 @@ O inventário verifica-se por comparação manual entre fontes. A descoberta aut
 
 ## 6. Limitações
 
-- A verificação não deteta um dispositivo que se ligue a uma VLAN com DHCP e não deixe concessão registada, até haver descoberta automática.
+- A verificação não deteta um dispositivo que se ligue a uma VLAN com DHCP e não deixe lease registado, até haver descoberta automática.
 - Reservas por MAC e controlo de acesso à rede (NAC) estão em espera, por isso não há garantia de que só dispositivos registados acedem.
 - A criticidade não resulta de uma avaliação de risco formal. A aferição do risco faz-se na semana 9.

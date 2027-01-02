@@ -1,4 +1,4 @@
-R2 Revisão das regras e verificação do inventário (2027-01-02)
+R5 Revisão das regras e verificação do inventário (2027-01-02)
 
 1. Verificação do inventário (documento 5, passo 3)
 pve, qm list: 100 opnsense, 211 admin-gestao, 212 cliente-financeiro, 213 cliente-staff, 214 cliente-convidado, 221 ficheiros, 222 glpi e 223 wazuh em execução; 200 debian-template e 900 debian-template-v2 parados.
@@ -23,3 +23,6 @@ Não repetimos a medição de antes, porque o T04 de novembro já a tem.
 
 4. Relógios
 Nas VMs 211, 212, 213, 221, 222 e 223 o servidor de hora é o gateway da própria VLAN (10.10.10.1, 10.10.30.1, 10.10.40.1, 10.10.20.1, 10.10.20.1 e 10.10.70.1), ou seja, o OPNsense.
+
+5. Firewall do Proxmox, nível do datacenter (cluster.fw)
+Regras de entrada: aceitam TCP 22 e TCP 8006 a partir de 192.168.1.0/24 e a partir de 100.64.0.0/10, sem registo. O grupo log-smb descarta e regista TCP 135, 139 e 445 (entrada e saída). Igual ao estado da R1 (ponto 1).
