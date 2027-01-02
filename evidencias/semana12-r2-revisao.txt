@@ -1,0 +1,25 @@
+R2 Revisão das regras e verificação do inventário (2027-01-02)
+
+1. Verificação do inventário (documento 5, passo 3)
+pve, qm list: 100 opnsense, 211 admin-gestao, 212 cliente-financeiro, 213 cliente-staff, 214 cliente-convidado, 221 ficheiros, 222 glpi e 223 wazuh em execução; 200 debian-template e 900 debian-template-v2 parados.
+pve, pct list: 230 portal em execução.
+Wazuh, agent_control -l: servidor (000) e agentes 001 ficheiros, 002 glpi, 003 admin-gestao, 004 cliente-financeiro, 005 cliente-staff e 006 pve, todos ativos.
+OPNsense, Leases DHCPv4 do Kea: admin-gestao 10.10.10.10 (reserva estática); cliente-financeiro 10.10.30.100, cliente-staff 10.10.40.100 e cliente-convidado 10.10.50.100 (dinâmicas).
+Resultado: sem diferenças face ao documento 5 e nenhum dispositivo desconhecido.
+
+2. Achado da revisão das regras: DNS do Convidado
+Antes da alteração, o alias P_CONVIDADOS tinha as portas 53, 80 e 443, e a regra "Convidados a Internet" permitia-as para qualquer destino fora de RFC1918. A matriz previa DNS só para 9.9.9.9. O T04 de novembro já tinha medido esta diferença, com a firewall do Proxmox da VM aberta.
+Com as duas camadas ligadas, o DNS do Convidado já só saía para 9.9.9.9, porque a firewall do Proxmox da VM 214 (214.fw) só aceita UDP e TCP 53 para 9.9.9.9 e TCP 80 e 443.
+
+3. Alteração A17
+Snapshot da VM 100: pre-a17. O congelamento do sistema de ficheiros falhou, por isso o snapshot é consistente em caso de falha.
+No OPNsense: alias H_DNS_CONVIDADOS (9.9.9.9); alias P_CONVIDADOS passa a 80 e 443; nova regra "Convidados DNS para 9.9.9.9" (TCP/UDP, destino H_DNS_CONVIDADOS, porta 53, registo ativo), acima do bloqueio geral.
+Teste depois da alteração: a firewall do Proxmox da VM 214 foi aberta temporariamente para UDP 53 (o ficheiro original foi restaurado e conferido com diff). Três rondas, dig com 3 s de espera e uma tentativa.
+8.8.8.8: sem resposta (rc=9) nas 3 rondas
+1.1.1.1: sem resposta (rc=9) nas 3 rondas
+9.9.9.9: responde (rc=0) nas 3 rondas
+Navegação do Convidado: curl a https://example.com devolve 200.
+Não repetimos a medição de antes, porque o T04 de novembro já a tem.
+
+4. Relógios
+Nas VMs 211, 212, 213, 221, 222 e 223 o servidor de hora é o gateway da própria VLAN (10.10.10.1, 10.10.30.1, 10.10.40.1, 10.10.20.1, 10.10.20.1 e 10.10.70.1), ou seja, o OPNsense.
