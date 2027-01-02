@@ -1,6 +1,6 @@
 # Procedimento de mapeamento e inventário de rede
 
-Documento 5 de 6 (rascunho de 24 de novembro de 2026). Serve de evidência para ID.GA-3 (alinhada com o QNRCS, Quadro de Avaliação de Capacidades do CNCS). Versão 1.
+Documento 5 de 6 (rascunho de 24 de novembro de 2026). Serve de evidência para ID.GA-3 (alinhada com o QNRCS, Quadro de Avaliação de Capacidades do CNCS). Versão 2.
 
 ## 1. Objetivo e âmbito
 
@@ -34,7 +34,7 @@ Neste momento o servidor WireGuard não tem perfis ativos. Dispositivos de admin
 3. **Verificar o que existe:** comparar o inventário com as fontes reais.
    - No hipervisor: `qm list` e `pct list`. Esperados, em execução: 100, 211, 212, 213, 214, 221, 222, 223 e 230.
    - No OPNsense: lista de concessões e reservas do Kea, por VLAN.
-   - No Wazuh: `/var/ossec/bin/agent_control -l`. Esperados: cinco agentes ativos (`ficheiros`, `glpi`, `admin-gestao`, `cliente-financeiro`, `cliente-staff`).
+   - No Wazuh: `/var/ossec/bin/agent_control -l`. Esperados: seis agentes ativos (`ficheiros`, `glpi`, `admin-gestao`, `cliente-financeiro`, `cliente-staff`, `pve`).
 4. **Tratar diferenças:** um ativo no sistema que não está no inventário, ou o contrário, abre um registo no documento 4. Um dispositivo desconhecido trata-se como incidente (documento 6) e a origem bloqueia-se.
 5. **Remover ao desativar:** o ativo sai do inventário, e o endereço e as regras associadas são retirados.
 
@@ -44,7 +44,7 @@ A verificação do ponto 3 faz-se no fim de cada semana de projeto, junto com a 
 
 ## 5. Descoberta automática
 
-Hoje o inventário verifica-se por comparação manual entre fontes. A descoberta automática está prevista na camada 2: NetFlow do OPNsense para um coletor open source, que passa a listar os endereços que realmente comunicam, e o relatório periódico dos fluxos.
+O inventário verifica-se por comparação manual entre fontes. A descoberta automática estava prevista na camada 2 (NetFlow do OPNsense para um coletor open source), que não foi executada e é uma lacuna declarada. Por isso, não há lista automática dos endereços que comunicam nem relatório periódico dos fluxos.
 
 ## 6. Limitações
 

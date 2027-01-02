@@ -76,7 +76,7 @@ flowchart TB
 | OPNsense | VM | Firewall e router. DHCP (Kea), DNS (Unbound), NTP, NAT, VPN WireGuard. Envia os registos para o Wazuh |
 | ficheiros | VM | Samba, só SMB3 na porta 445, quatro partilhas (ti, financeiro, staff, geral) com permissões por grupo |
 | glpi | VM | GLPI com MariaDB, só em HTTPS, para pedidos de suporte, com perfis por departamento |
-| wazuh | VM | Wazuh 4.14 (servidor, indexador e painel), com agentes em 5 máquinas |
+| wazuh | VM | Wazuh 4.14 (servidor, indexador e painel), com agentes em 6 máquinas, incluindo o `pve` |
 | portal | LXC | Nginx como proxy inverso (*reverse proxy*) na DMZ, com NAT 80/443 vindo do exterior. Só encaminha os caminhos do Self-Service do GLPI e tem firewall do Proxmox |
 | Clientes | VM | 4 clientes Debian (Gestão, Financeiro, Staff, Convidados), clonados de um template com agente QEMU e NTP automático |
 

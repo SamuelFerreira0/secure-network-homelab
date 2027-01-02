@@ -64,7 +64,7 @@ Notas:
 - **Hoje:** o tráfego bloqueado fica registado no OPNsense e no Wazuh. A regra 100100 (15 bloqueios da mesma origem interna em 30 s) deteta varrimentos e comunicações proibidas, e a resposta automática bloqueia a origem durante 5 minutos.
 - **Desde A4:** os registos da firewall do Proxmox (aceitações e descartes com registo) e as alterações às regras do Proxmox e ao `sshd_config` do hipervisor chegam ao Wazuh (regras 100200, 100201, 100202 e 550). Dá visibilidade ao tráfego entre máquinas da mesma VLAN que a firewall do Proxmox descarta e que o OPNsense nunca vê (ponto cego 3). Desde A6, o SMB (135, 139 e 445) também fica registado em todas as máquinas (grupo `log-smb`, regra 100202): antes, a cadeia `PVEFW-Drop` descartava-o sem registo sempre que nenhuma regra explícita o apanhava primeiro.
 - **Lacuna (ponto cego 1):** o tráfego permitido, mas fora do padrão normal (por exemplo, uma cópia em massa de uma partilha por uma porta já permitida), não é detetado.
-- **Previsto:** NetFlow no OPNsense (camada 2) e a linha de base de 24 h de tráfego normal (T23) para comparar com o modelo. T18 testa a exfiltração por volume.
+- **Estado:** a linha de base de tráfego normal (T23) foi feita. O NetFlow no OPNsense (camada 2) e o T18 (exfiltração por volume) não foram executados, e são uma lacuna declarada.
 
 ## 5. Revisão e versões
 
@@ -77,5 +77,5 @@ O modelo revê-se com as regras (documento 4): no fim de cada semana de projeto 
 
 ## 6. Limitações
 
-- O modelo descreve fluxos permitidos por porta e zona. Não tem volumes nem horários normais, que só existem depois do T23.
+- O modelo descreve fluxos permitidos por porta e zona. Não tem volumes nem horários normais: o T23 foi feito, mas o modelo não os incorpora.
 - A formação dos colaboradores para tratar desvios está fora de âmbito (PR.FC). O guia de tratamento de alertas (documento 6) cobre essa lacuna.

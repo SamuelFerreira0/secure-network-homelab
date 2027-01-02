@@ -1,6 +1,6 @@
 # Procedimento de gestão e correlação de eventos
 
-Documento 6 de 6 (rascunho de 24 de novembro de 2026). Serve de evidência para DE.AE-3 e, com o guia da secção 5, para DE.AE-1 (alinhada com o QNRCS, Quadro de Avaliação de Capacidades do CNCS). Versão 1.
+Documento 6 de 6 (rascunho de novembro de 2026, atualizado em janeiro de 2027). Serve de evidência para DE.AE-3 e, com o guia da secção 5, para DE.AE-1 (alinhada com o QNRCS, Quadro de Avaliação de Capacidades do CNCS). Versão 2.
 
 ## 1. Objetivo e âmbito
 
@@ -11,14 +11,14 @@ Definir como se recolhem, correlacionam e tratam os eventos de segurança, que f
 | Fonte | Evento | Mecanismo | Estado |
 |---|---|---|---|
 | OPNsense (syslog UDP 514) | Bloqueios da firewall | Decoder `pf` do Wazuh, regras 87701 e 100100 | Ativo |
-| Agentes Wazuh (5 máquinas) | Autenticação SSH falhada | Regras 5710 e 5712 | Ativo |
+| Agentes Wazuh (6: cinco VMs e o `pve`) | Autenticação SSH falhada | Regras 5710 e 5712 | Ativo |
 | Agentes Wazuh | Integridade de ficheiros (sistema e partilhas) | Regras 550 e 100110 | Ativo |
 | Servidor Wazuh | Agente parado ou desligado | Regras 506, 504 e 503 | Ativo |
 | Firewall do Proxmox (agente no `pve`) | Aceitações e descartes registados | `/var/log/pve-firewall.log`, decodificadores `pve-firewall` e `pve-firewall-group`, regras 100200, 100201 e 100202 | Ativo (A4, A6) |
 | Agente Wazuh no `pve` | Alterações às regras do Proxmox e ao `sshd_config` do hipervisor | Integridade em tempo real, regras 550, 553 e 554 | Ativo (A4) |
-| Suricata (IDS) | Alertas de rede, `eve.json` | Regras ET Open | A implementar (camada 3) |
-| NetFlow | Fluxos entre zonas | Coletor open source | A implementar (camada 2) |
-| Identidade VPN | Sessões WireGuard por utilizador | Script próprio, decoders e regras próprios | A implementar (camada 4) |
+| Suricata (IDS) | Alertas de rede, `eve.json` | Regras ET Open no OPNsense, envio por syslog, regra 100300 no Wazuh | Ativo, só na VLAN 20, em modo IDS (A7 a A9) |
+| NetFlow | Fluxos entre zonas | Coletor open source | Não executado (camada 2), lacuna declarada |
+| Identidade VPN | Sessões WireGuard por utilizador | Script `wg-sessao.sh` no OPNsense (de minuto a minuto), syslog e regras próprias no Wazuh | Ativo (A8 a A14), sem perfis ativos no estado final |
 
 `cliente-convidado` e `portal` não têm agente, de propósito: a atividade deles vê-se nos registos da firewall.
 
@@ -31,10 +31,19 @@ Definir como se recolhem, correlacionam e tratam os eventos de segurança, que f
 | 5710 e 5712 | Tentativas repetidas de SSH falhadas | Alerta |
 | 504, 506 e 503 | Agente desligado, parado e recuperado | Alerta |
 | 100200, 100201 e 100202 (níveis 3 e 5) | Evento da firewall do Proxmox, descarte e descarte de SMB (100202) | Alerta, sem resposta automática |
+| 100300 (nível 5) | Alerta do Suricata na interface monitorizada | Alerta, sem resposta automática |
+| 100310 (nível 3) | Evento de sessão da VPN, regra base das seguintes | Regista o evento |
+| 100311 (nível 8) | Sessão de um par sem utilizador atribuído | Alerta |
+| 100312 (nível 5) | Sessão da VPN aberta, com o utilizador | Alerta |
+| 100313 (nível 5) | Sessão da VPN terminada ou inativa | Alerta |
+| 100314 (nível 10) | A mesma chave passa a ser usada a partir de outro endereço | Alerta |
+| 100320 (nível 12) | Bloqueios da regra 100100 com a origem no IP do par de teste (`10.10.90.50`), o que põe o utilizador no alerta | Alerta e o mesmo bloqueio da 100100 (A12) |
+| 100330 (nível 10) | Sessão aberta em dia útil entre as 20:00 e as 08:00 | Alerta |
+| 100331 (nível 10) | Sessão aberta ao fim de semana | Alerta |
 
 Limites da resposta automática: não bloqueia a Gestão (inclui a VPN de Gestão), a Monitorização, os gateways `.1` nem origens fora de `10.10.0.0/16`. O bloqueio dura 300 s a contar do último disparo.
 
-A correlação de várias fontes (fluxo, IDS e identidade) entra na camada 5, com um painel e um playbook por caso de uso.
+A correlação entre fontes só foi feita em parte (T21): a regra 100320 junta os bloqueios da firewall à identidade da VPN, e foi testada com o par de teste. Não há regras que juntem fluxo, IDS e identidade, nem painel dedicado nem um playbook por caso de uso.
 
 ## 4. Procedimento de tratamento de um alerta
 
@@ -69,6 +78,9 @@ Os eventos dos testes ficam nos ficheiros de evidência (`evidencias/`). Este re
 
 ## 8. Limitações
 
-- Hoje só há correlação dentro de uma fonte ou de uma regra. A correlação entre fontes depende das camadas 2 a 4.
+- A correlação entre fontes limita-se aos bloqueios da firewall com a identidade da VPN (100320). O IP do utilizador está escrito na regra e o par de teste foi removido (A15), por isso hoje a regra não corresponde a nenhum utilizador real.
+- O NetFlow (camada 2) não foi executado e é uma lacuna declarada, por isso não se detetam desvios de volume ou de padrão em fluxos permitidos.
+- O Suricata só vê a VLAN 20, não bloqueia e não atualiza as regras sozinho. A deteção por assinatura não foi demonstrada (T17).
+- Um acesso isolado ou um varrimento lento, abaixo de 15 bloqueios em 30 s, fica registado no Wazuh (`archives.json`) e é reconhecido pela regra base da firewall (87701), que não escreve alerta. Não dispara o bloqueio automático nem o alerta de nível alto da regra 100100.
 - Desde A5, o Wazuh guarda todos os eventos (`logall_json`) e não só os alertas.
 - Os tempos medidos de deteção são de laboratório.

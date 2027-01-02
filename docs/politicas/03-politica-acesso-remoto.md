@@ -56,7 +56,7 @@ O servidor WireGuard não tem perfis ativos neste momento, porque os de teste fo
 
 ## 7. Limitações
 
-- Sem segundo fator na VPN. A mitigação é uma chave por utilizador, âmbito do departamento, revogação no offboarding e auditoria. O MFA no jump host é uma decisão por tomar.
+- Sem segundo fator na VPN. A mitigação é uma chave por utilizador, âmbito do departamento, revogação no offboarding e auditoria. O MFA é uma lacuna declarada, porque o MFA não alteraria o nível alcançado, já que o nível 3 também exige autenticação federada.
 - Autenticação federada não se aplica: não existe serviço de identidade central.
 - O caminho de gestão do hipervisor pela Tailscale não é monitorizado pelo Wazuh.
 - A segunda conta de administração do GLPI ainda não tem 2FA.
