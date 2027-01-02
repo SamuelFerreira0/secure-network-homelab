@@ -78,6 +78,8 @@ Evidências: os ficheiros das semanas 4 a 6 estão em `evidencias/`. Os da seman
 
 ## 3. Pendentes antes de congelar
 
+*Secção histórica, da altura da congelação da linha de base. O estado atual está no relatório do projeto e no [plano de testes](../plano-de-testes.md).*
+
 1. Critério de PR.TP-4 no PDF do Quadro (firewalls contam como evidência de nível 2?). Resolvido a 10 de dezembro de 2026: o Quadro (página 68) aceita firewalls no nível 2. Nível atribuído mantido em 2.
 2. Confirmação do Hugo das partes dele (2FA da conta dele no GLPI, chave SSH do hipervisor, `audit-accounts.sh`).
 3. Copiar `/var/log/pve-firewall.log*` para as evidências a 1 de dezembro.

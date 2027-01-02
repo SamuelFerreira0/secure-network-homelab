@@ -4,7 +4,7 @@
 
 Infraestrutura virtualizada para um escritório fictício, com segmentação por VLANs, firewall com política de bloqueio por omissão (*default deny*), VPN, monitorização centralizada e resposta automática a varrimentos. Projeto da licenciatura em Engenharia de Redes e Sistemas de Computadores (ESTG, IPVC), feito em dupla com Hugo Carvalho.
 
-**Tecnologias:** Proxmox VE, OPNsense, WireGuard, Tailscale, Wazuh, Samba, GLPI, Nginx, Kea, Unbound. Previstas: NetFlow com coletor open source e Suricata (IDS).
+**Tecnologias:** Proxmox VE, OPNsense, WireGuard, Tailscale, Wazuh, Samba, GLPI, Nginx, Kea, Unbound e Suricata (modo IDS, só na VLAN 20). O NetFlow não foi implementado e fica como lacuna declarada.
 
 A parte de rede e firewall (OPNsense, VLANs, regras, DNS, DHCP, VPN) é do Samuel, que também fez a monitorização e a resposta automática com o Wazuh. A parte de serviços e utilizadores (Samba, GLPI, scripts de onboarding e offboarding, auditoria de contas) é do Hugo.
 
@@ -25,28 +25,28 @@ A resposta mede-se com os referenciais, não com a opinião de quem construiu: o
 | Passo | O que fazemos | Onde está |
 |---|---|---|
 | 1 | Perfil atual nas 10 subcategorias em foco, com evidência (o "antes", fixado a 1 de dezembro de 2026) | [perfil atual](docs/qnrcs/perfil-atual.md) |
-| 2 | Matriz de conformidade: critérios por nível, alvo, camada ou teste que levanta cada nível | [matriz](docs/qnrcs/matriz-conformidade.md) |
+| 2 | Matriz de maturidade: critérios por nível, alvo, camada ou teste que levanta cada nível | [matriz](docs/qnrcs/matriz-conformidade.md) |
 | 3 | Seis documentos curtos que o Quadro pede como evidência (políticas e procedimentos) | [documentos](docs/politicas/) |
 | 4 | Cinco camadas de implementação, todas a convergir no Wazuh | [enquadramento](docs/enquadramento.md) |
-| 5 | Testes T01 a T16 (feitos) e T17 a T23 (planeados), com controlo positivo e repetição | [plano de testes](docs/plano-de-testes.md) |
-| 6 | Reavaliação do perfil (o "depois") e limitações assumidas | por fazer (semana 12) |
+| 5 | Testes T01 a T23, com controlo positivo e repetição na maioria. O T18 não foi executado | [plano de testes](docs/plano-de-testes.md) |
+| 6 | Reavaliação do perfil (o "depois") e limitações assumidas: 5 subcategorias cumprem e 5 ficam parciais, 4 delas com lacunas justificadas | feita, no relatório do projeto |
 
 ## Antes e depois
 
-Perfil atual em rascunho até ao congelamento de 1 de dezembro. A coluna "Alcançado" só se preenche depois da bateria final.
+A coluna "Atual" é o perfil atual, o "antes". As colunas "Alcançado" e "Estado" vêm da reavaliação do relatório do projeto. A avaliação é nossa e não é uma auditoria independente.
 
-| Código | Subcategoria | Atual | Alvo | Alcançado |
-|---|---|---|---|---|
-| DE.AE-1 | Modelo de referência de fluxos | 1 | 2 | por medir |
-| DE.MC-1 | Monitorização para detetar incidentes | 1 a 2 | 2 a 3 | por medir |
-| PR.TP-4 | Redes de comunicações protegidas | 2 | 2 (3 viável) | por medir |
-| DE.MC-3 | Atividade dos colaboradores | 1 | 2 | por medir |
-| DE.MC-7 | Acessos não autorizados | 1 a 2 | 2 | por medir |
-| PR.GA-3 | Acessos remotos | 1 | 3 | por medir |
-| PR.GA-5 | Integridade das redes | 2 parcial | 3 | por medir |
-| ID.GA-3 | Redes e fluxos mapeados | 2 parcial | 3 | por medir |
-| DE.AE-3 | Eventos coletados e correlacionados | 1 | 3 | por medir |
-| PR.TP-1 | Registos de auditoria | 1 | 3 | por medir |
+| Código | Subcategoria | Atual | Alvo | Alcançado | Estado |
+|---|---|---|---|---|---|
+| DE.AE-1 | Modelo de referência de fluxos | 1 (nível 2 por cumprir) | 2 | 1 | Parcial, com lacunas justificadas |
+| DE.MC-1 | Monitorização para detetar incidentes | 1 a 2 | 2 a 3 | 2 | Cumpre |
+| PR.TP-4 | Redes de comunicações protegidas | 2 | 2 (3 viável) | 2 | Cumpre |
+| DE.MC-3 | Atividade dos colaboradores | 1 | 2 | 2 | Cumpre |
+| DE.MC-7 | Acessos não autorizados | 1 a 2 | 2 | 2 | Cumpre |
+| PR.GA-3 | Acessos remotos | 1 (formal) | 3 | 1 | Parcial, com lacunas justificadas |
+| PR.GA-5 | Integridade das redes | 2 parcial | 3 | 2 | Parcial, com lacunas justificadas |
+| ID.GA-3 | Redes e fluxos mapeados | 2 parcial | 3 | 2 | Parcial, com lacunas justificadas |
+| DE.AE-3 | Eventos coletados e correlacionados | 1 (nível 2 parcial) | 3 | 2 | Parcial |
+| PR.TP-1 | Registos de auditoria | 1 | 3 | 3 | Cumpre |
 
 ## Hardware e base
 
@@ -102,7 +102,7 @@ A VPN WireGuard tem um perfil por departamento, com as mesmas regras da zona res
 - Deteção de força bruta no SSH (regras nativas do Wazuh)
 - Monitorização de integridade das partilhas, para apanhar alterações em massa de ficheiros
 - Script de auditoria de contas
-- Os cenários de teste baseiam-se em incidentes reais (Target, WannaCry, Colonial Pipeline). O plano tem 16 testes feitos (T01 a T16) e 7 novos planeados (T17 a T23)
+- Os cenários de teste baseiam-se em incidentes reais (Target, WannaCry, Colonial Pipeline). O plano tem 23 testes (T01 a T23). O T17 e o T20 ficaram parciais e o T18 não foi executado, porque a camada 2 (NetFlow) é uma lacuna declarada
 
 ## Problemas que resolvemos
 
@@ -135,7 +135,7 @@ A VPN WireGuard tem um perfil por departamento, com as mesmas regras da zona res
 ## Documentação
 
 - [Enquadramento](docs/enquadramento.md): pergunta, objetivos, referenciais, método e camadas
-- [Perfil atual](docs/qnrcs/perfil-atual.md) e [matriz de conformidade](docs/qnrcs/matriz-conformidade.md): a peça central
+- [Perfil atual](docs/qnrcs/perfil-atual.md) e [matriz de maturidade](docs/qnrcs/matriz-conformidade.md): a peça central
 - [Documentos de política e procedimento](docs/politicas/): fluxos, registos, acesso remoto, alterações, inventário, correlação
 - [Arquitetura](docs/arquitetura.md): topologia, zonas, endereçamento e decisões de desenho
 - [Regras de firewall](docs/regras-firewall.md): matriz de fluxos e o porquê de cada zona

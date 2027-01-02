@@ -43,11 +43,11 @@ Tudo open source e a convergir no Wazuh.
 
 | Camada | O que faz | Estado |
 |---|---|---|
-| 1. Registos | Registo nas regras entre zonas e na interface WireGuard do OPNsense. Agente Wazuh no hipervisor para os registos da firewall do Proxmox. Medição do volume | Planeada (semana 9) |
-| 2. Fluxos | NetFlow v9 do OPNsense para o analisador local e para um coletor open source na VLAN 70 (ntopng Community ou nfdump) | Planeada (semana 9) |
-| 3. Inspeção | Suricata em modo IDS nas interfaces das VLANs e do WireGuard, regras ET Open, `eve.json` para o Wazuh. Medição da carga de CPU | Planeada (semana 10) |
-| 4. Identidade da VPN | Script que lê o estado do WireGuard (último handshake, endpoint, bytes por peer), associa a chave ao utilizador e envia por syslog ao Wazuh, com decoders e regras próprios | Planeada (semana 10) |
-| 5. Correlação e resposta | Regras Wazuh que juntam fluxo, IDS e identidade, painel dedicado, integração com a resposta automática existente, playbook por caso de uso | Planeada (semana 11) |
+| 1. Registos | Registo nas regras entre zonas e na interface WireGuard do OPNsense. Agente Wazuh no hipervisor para os registos da firewall do Proxmox. Medição do volume | Implementada |
+| 2. Fluxos | NetFlow v9 do OPNsense para o analisador local e para um coletor open source na VLAN 70 (ntopng Community ou nfdump) | Não implementada (lacuna declarada) |
+| 3. Inspeção | Suricata em modo IDS nas interfaces das VLANs e do WireGuard, regras ET Open, `eve.json` para o Wazuh. Medição da carga de CPU | Implementada só na VLAN 20, com as regras ET Open de exploit, exploit kit, netbios e scan. Deteção por assinatura não demonstrada |
+| 4. Identidade da VPN | Script que lê o estado do WireGuard (último handshake, endpoint, bytes por peer), associa a chave ao utilizador e envia por syslog ao Wazuh, com decoders e regras próprios | Implementada e provada com um par de teste, depois removido |
+| 5. Correlação e resposta | Regras Wazuh que juntam fluxo, IDS e identidade, painel dedicado, integração com a resposta automática existente, playbook por caso de uso | Parcial. Regra 100320 que identifica o utilizador da VPN no varrimento, com bloqueio automático. Faltam as regras que juntem fluxo, IDS e identidade, o painel e os playbooks por caso de uso |
 
 Variante opcional, só depois das camadas 1 a 4: sensor com Zeek na VLAN 70, alimentado por espelho da porta trunk (exige Open vSwitch).
 
